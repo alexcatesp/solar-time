@@ -8,14 +8,17 @@ Vite 8 + TypeScript 5.9, sin framework. d3 modular (`d3-geo`, `d3-scale`, `d3-sh
 
 ## Estructura
 
+- `src/astro/sunclock.ts`: hora solar media y aparente en un instante, punto subsolar, altura del Sol, crepúsculos, diferencias entre dos puntos y distancia ortodrómica.
 - `src/astro/solar.ts`: algoritmos NOAA/Meeus (EoT, declinación, mediodía, orto y ocaso, día y noche polar). Los tiempos van en minutos UTC desde las 00:00 UTC de `dayMs`; la longitud es positiva al este.
 - `src/time/zones.ts`: desfase de la hora legal con `Intl` (IANA), con caché por zona y hora; `zoneRegime` da la hora estándar y la de verano como mínimo y máximo del desfase de enero y julio.
 - `src/model/scenarios.ts`: los seis escenarios (`actual`, `standard`, `summer`, `natural`, `mean`, `apparent`).
 - `src/model/metrics.ts`: series anuales y métricas (oscuridad en vigilia, luz durante el sueño, luz de tarde, días con orto tras levantarse, cambios de hora).
 - `src/model/world.ts`: carga de ciudades, histograma por desfase y métricas mundiales ponderadas por población (muestreo semanal y cesión del hilo cada 400 ciudades).
-- `src/map/`: mapa en canvas de proyección equirrectangular (la longitud es lineal, igual que la hora solar). La rejilla de zonas de 0,25° se calcula una vez en un Web Worker con tz-lookup; el color se recalcula en el hilo principal.
+- `src/map/globe.ts`: globo en canvas con proyección ortográfica de d3. La rejilla de zonas de 0,25° (−90° a 90°) se calcula una vez en un Web Worker con tz-lookup. Cada fotograma rellena dos rásteres, el océano y la tierra, con la noche ya aplicada. Para ello invierte la proyección a mano con `invertOrthographic`, que tiene una prueba contra d3. Después dibuja la costa de 110m al girar y la de 50m en reposo. Mientras se interactúa, el ráster baja a media resolución.
 - `src/charts/`: gráfica anual (SVG) e histograma, con tooltip.
-- `src/main.ts`: explorador (estado, URL, controles). `src/report.ts`: rellena las cifras `data-k` de `informe.html` y dibuja sus figuras.
+- `src/main.ts`: explorador (estado, URL, controles). El punto A es el lugar analizado (`state.place`) y el B es el de comparación (`state.placeB`). El instante del globo es la fecha elegida más la hora UTC actual (`live`) o la fijada (`tod`). `src/report.ts`: rellena las cifras `data-k` de `informe.html` y dibuja sus figuras.
+- `src/fundamentos.ts` y `src/docs/bibtex.ts`: página `fundamentos.html`, que renderiza con `marked` los Markdown de `docs/fundamentos/` (importados con `?raw`) y la bibliografía `docs/referencias.bib`.
+- `docs/fundamentos/`: base documental (astronomía, cronobiología, historia y tecnología). `docs/referencias.bib` es la fuente única de referencias.
 - `src/data/cities.json`: generado con `scripts/build-cities.mjs` a partir de GeoNames (`data-raw/` está en `.gitignore`).
 
 ## Convenciones
@@ -24,7 +27,9 @@ Vite 8 + TypeScript 5.9, sin framework. d3 modular (`d3-geo`, `d3-scale`, `d3-sh
 - **Colores de las líneas**: orto en naranja, mediodía en azul y ocaso en aguamarina. Son las tres primeras ranuras de la paleta, validadas para daltonismo (todos los pares). No usar violeta junto al azul: falla la validación.
 - **Cifras del informe**: toda cifra derivada del modelo debe ser un `<span class="live" data-k="…">` que rellene `report.ts`, nunca un número escrito a mano. Los datos bibliográficos sí son texto fijo, verificado con fuentes.
 - **Hallazgo del modelo que el texto debe respetar**: con un horario fijo de 07:00 a 23:00, la hora de verano minimiza la oscuridad durante la vigilia y las horas solares la maximizan. La hora solar solo gana en las métricas de luz matinal y de alineamiento.
-- **Signo menos tipográfico** (−) en las cifras mostradas (`fmt1`, `signedDuration`).
+- **Fuentes**: toda afirmación de `docs/fundamentos/` lleva su referencia en `docs/referencias.bib`. Lo no contrastado con la fuente primaria se marca con `note = {verificar …}`, y la página lo muestra como pendiente. Los resultados discutidos o no replicados se señalan en el texto (Gu 2017 frente a Niu 2024; Fritz 2020).
+- **Sombra nocturna del globo**: niveles por la altura del centro del Sol (−0,833°, −6°, −12° y −18°). Las opacidades están en `NIGHT_ALPHA`, que comparten el ráster y la leyenda.
+- **Signo menos tipográfico** (−) en las cifras mostradas (`fmt1`, `signedDuration`, `signedHms`).
 - **Codificación**: los archivos van en UTF-8. En Windows, Python escribe por defecto en cp1252; usar siempre `encoding='utf-8'`.
 
 ## Comandos

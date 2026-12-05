@@ -28,6 +28,28 @@ export function signedDuration(min: number): string {
   return `${sign}${h ? `${h} h${m ? ' ' : ''}` : ''}${m || !h ? `${m} min` : ''}`;
 }
 
+/** Minutos de reloj → "HH:MM:SS" (módulo 24 h). */
+export function clockSec(min: number): string {
+  if (!Number.isFinite(min)) return '—';
+  const s = ((Math.floor(min * 60) % 86_400) + 86_400) % 86_400;
+  return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+
+/** Diferencia en minutos → "+1 h 12 min 30 s", "−23 min 05 s", "0 s" (con signo menos tipográfico). */
+export function signedHms(min: number): string {
+  if (!Number.isFinite(min)) return '—';
+  const total = Math.round(min * 60);
+  if (total === 0) return '0 s';
+  const sign = total > 0 ? '+' : '−';
+  const a = Math.abs(total);
+  const h = Math.floor(a / 3600), m = Math.floor(a / 60) % 60, sec = a % 60;
+  const parts: string[] = [];
+  if (h) parts.push(`${h} h`);
+  if (m || (h && sec)) parts.push(`${h ? String(m).padStart(2, '0') : m} min`);
+  if (sec) parts.push(`${h || m ? String(sec).padStart(2, '0') : sec} s`);
+  return sign + parts.join(' ');
+}
+
 export function duration(min: number): string {
   const s = signedDuration(min);
   return s.replace(/^[+−]/, '');

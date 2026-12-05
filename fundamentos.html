@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Fundamentos astronómicos, cronobiológicos, históricos y tecnológicos de la hora solar, con bibliografía verificada." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f2a600'/%3E%3Cpath d='M16 2v5M16 25v5M2 16h5M25 16h5' stroke='%23f2a600' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Hora solar · Fundamentos</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#f2a600" /><path d="M16 2v5M16 25v5M2 16h5M25 16h5" stroke="#f2a600" stroke-width="2.5" stroke-linecap="round" /></svg>
+          Hora solar
+        </a>
+        <nav class="site-nav" aria-label="Secciones">
+          <a href="./index.html">Explorador</a>
+          <a href="./informe.html">Informe</a>
+          <a href="./fundamentos.html" aria-current="page">Fundamentos</a>
+        </nav>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar tema">Tema: auto</button>
+      </div>
+    </header>
+
+    <div class="docs-layout wrap">
+      <nav class="docs-toc" id="docs-toc" aria-label="Índice de los fundamentos"></nav>
+      <main class="report docs" id="docs">
+        <p class="muted">Cargando documentos…</p>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        Esta página se genera a partir de <code>docs/fundamentos/*.md</code> y <code>docs/referencias.bib</code>, la
+        base documental del proyecto. Las cifras del modelo propio están en el <a href="./informe.html">informe</a>,
+        calculadas en vivo.
+      </div>
+    </footer>
+    <script type="module" src="/src/fundamentos.ts"></script>
+  </body>
+</html>

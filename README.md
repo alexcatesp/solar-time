@@ -5,11 +5,13 @@ Explorador interactivo e informe técnico sobre la **hora solar frente a la hora
 ## Qué incluye
 
 - **Explorador** (`index.html`)
-  - Mapa mundial del desfase entre el mediodía solar y las 12:00 de reloj, para cualquier fecha y escenario.
+  - Globo terráqueo (proyección ortográfica, giro y zoom con ratón, táctil o teclado) con el desfase entre el mediodía solar y las 12:00 de reloj, la noche y los crepúsculos, el meridiano de las 12:00 solares y la hora solar media de cada meridiano.
+  - Puntos A y B: para cada uno, hora legal, hora solar media y aparente y adelanto del reloj sobre el Sol en el instante elegido (en vivo o fijado con el control «Instante»); entre ambos, diferencia de hora solar (4 min por grado), diferencia de hora legal, desajuste entre las dos y distancia ortodrómica.
   - Análisis de cualquier lugar: relojes en vivo (hora legal, solar media y solar aparente), gráfica anual de orto, mediodía y ocaso en hora de reloj, y tabla comparativa de escenarios.
   - Análisis de la población urbana mundial (11 579 ciudades de 50 000 habitantes o más): histograma por desfase y métricas anuales por escenario.
-  - Estado compartible en la URL (`#d=…&s=…&lat=…`) y tema claro u oscuro.
+  - Estado compartible en la URL (`#d=…&s=…&lat=…&lat2=…&t=…`) y tema claro u oscuro.
 - **Informe** (`informe.html`): fundamentos astronómicos, historia, ventajas e inconvenientes, evidencia económica y sanitaria sobre el cambio de hora, resultados del modelo, propuestas, metodología y referencias. Las cifras del informe se **calculan en vivo** con el mismo código que el explorador.
+- **Fundamentos** (`fundamentos.html`): base documental con fuentes verificadas sobre astronomía, cronobiología, antecedentes históricos y tecnología (GPS, NTP, UTC). Se genera a partir de `docs/fundamentos/*.md` y de la bibliografía `docs/referencias.bib`, que es la fuente única de referencias.
 
 ## Escenarios
 
@@ -40,4 +42,4 @@ Para regenerar el conjunto de ciudades, descarga `cities15000.zip` de GeoNames e
 - Ciudades: [GeoNames](https://www.geonames.org) (CC BY 4.0).
 - Cartografía: [Natural Earth](https://www.naturalearthdata.com) vía `world-atlas`.
 
-Las referencias bibliográficas completas están en el informe.
+Las referencias bibliográficas completas están en `docs/referencias.bib` y en la página Fundamentos.

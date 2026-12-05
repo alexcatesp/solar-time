@@ -4,10 +4,11 @@ import { formatUtcOffset, tzOffsetMinutes, zoneRegime } from './time/zones';
 import { SCENARIOS, SCENARIO_BY_ID, type ScenarioId } from './model/scenarios';
 import { annualSeries, dayRow, summarize, type AnnualMetrics, type Schedule } from './model/metrics';
 import { loadCities, shiftHistogram, worldScenarioMetrics, type City, type WorldScenarioMetrics } from './model/world';
-import { WorldMap, noonShift, type HoverInfo } from './map/worldmap';
+import { Globe, NIGHT_ALPHA, noonShift, type GlobeHover } from './map/globe';
+import { apparentSolarTime, haversineKm, meanSolarTime, solarDifference, utcMinutes, wrapDiff } from './astro/sunclock';
 import { renderAnnualChart } from './charts/annual';
 import { renderHistogram } from './charts/histogram';
-import { clock, deltaScale, duration, fmt1, fmtCoord, fmtDate, fmtInt, fmtPct, signedDuration } from './ui/format';
+import { clock, clockSec, deltaScale, duration, fmt1, fmtCoord, fmtDate, fmtInt, fmtPct, isDark, signedDuration, signedHms } from './ui/format';
 import { initTheme } from './ui/theme';
 
 interface SelectedPlace {
@@ -23,7 +24,16 @@ interface State {
   scenario: ScenarioId;
   useEot: boolean;
   schedule: Schedule;
+  /** Punto A: el lugar que se analiza en detalle. */
   place: SelectedPlace;
+  /** Punto B: lugar de comparación (opcional). */
+  placeB?: SelectedPlace;
+  /** Punto que fija el próximo clic en el globo. */
+  slot: 'A' | 'B';
+  /** Si es true, el instante sigue al reloj del sistema; si no, `tod` (min UTC). */
+  live: boolean;
+  tod: number;
+  night: boolean;
 }
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -65,10 +75,19 @@ function parseHash(): Partial<State> {
   const s = p.get('s') as ScenarioId | null;
   if (s && s in SCENARIO_BY_ID) out.scenario = s;
   if (p.get('eot') === '0') out.useEot = false;
-  const lat = Number(p.get('lat')), lon = Number(p.get('lon')), tz = p.get('tz');
-  if (Number.isFinite(lat) && Number.isFinite(lon) && tz && p.get('lat') !== null) {
-    out.place = { lat, lon, tz, name: p.get('n') ?? fmtCoord(lat, lon), detail: p.get('c') ?? '' };
+  const readPlace = (suffix: string): SelectedPlace | undefined => {
+    const lat = Number(p.get(`lat${suffix}`)), lon = Number(p.get(`lon${suffix}`)), tz = p.get(`tz${suffix}`);
+    if (p.get(`lat${suffix}`) === null || !Number.isFinite(lat) || !Number.isFinite(lon) || !tz) return undefined;
+    return { lat, lon, tz, name: p.get(`n${suffix}`) ?? fmtCoord(lat, lon), detail: p.get(`c${suffix}`) ?? '' };
+  };
+  out.place = readPlace('');
+  out.placeB = readPlace('2');
+  const t = p.get('t');
+  if (t && /^\d{2}:\d{2}$/.test(t)) {
+    out.live = false;
+    out.tod = Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
   }
+  if (p.get('night') === '0') out.night = false;
   return out;
 }
 
@@ -79,7 +98,17 @@ const state: State = {
   useEot: fromHash.useEot ?? true,
   schedule: { wake: 420, sleep: 1380, evening: 1080 },
   place: fromHash.place ?? { ...EXAMPLES[1] },
+  placeB: fromHash.placeB,
+  slot: 'B',
+  live: fromHash.live ?? true,
+  tod: fromHash.tod ?? Math.floor(utcMinutes(Date.now())),
+  night: fromHash.night ?? true,
 };
+
+/** Instante que representa el globo: la fecha elegida y la hora UTC (actual o fijada). */
+function instant(): number {
+  return state.dayMs + (state.live ? utcMinutes(Date.now()) : state.tod) * 60_000;
+}
 
 function writeHash() {
   const p = new URLSearchParams({
@@ -91,6 +120,16 @@ function writeHash() {
     n: state.place.name,
     c: state.place.detail,
   });
+  if (state.placeB) {
+    const b = state.placeB;
+    p.set('lat2', b.lat.toFixed(4));
+    p.set('lon2', b.lon.toFixed(4));
+    p.set('tz2', b.tz);
+    p.set('n2', b.name);
+    p.set('c2', b.detail);
+  }
+  if (!state.live) p.set('t', clock(state.tod));
+  if (!state.night) p.set('night', '0');
   if (!state.useEot) p.set('eot', '0');
   history.replaceState(null, '', `#${p}`);
 }
@@ -118,6 +157,19 @@ function syncControls() {
   doyInput.value = String(doyOf(state.dayMs));
   scenarioSelect.value = state.scenario;
   eotInput.checked = state.useEot;
+  $<HTMLInputElement>('show-night').checked = state.night;
+  $('slot-a').setAttribute('aria-pressed', String(state.slot === 'A'));
+  $('slot-b').setAttribute('aria-pressed', String(state.slot === 'B'));
+  $('now-btn').setAttribute('aria-pressed', String(state.live));
+  $<HTMLInputElement>('search-pt').placeholder = `Buscar ciudad para el punto ${state.slot}`;
+  syncTod();
+}
+
+function syncTod() {
+  const t = state.live ? utcMinutes(Date.now()) : state.tod;
+  const range = $<HTMLInputElement>('tod');
+  if (document.activeElement !== range) range.value = String(Math.floor(t));
+  $('tod-label').textContent = `${clock(Math.floor(t))} UTC${state.live ? ' · ahora' : ''}`;
 }
 
 const toMin = (v: string) => {
@@ -150,52 +202,159 @@ for (const id of ['wake', 'sleep', 'evening'] as const) {
   });
 }
 
-// ---------- Mapa ----------
+// ---------- Globo ----------
 
-const mapHost = $('map');
+const globeHost = $('globe');
 const mapTip = document.createElement('div');
 mapTip.className = 'tooltip';
 mapTip.hidden = true;
-mapHost.appendChild(mapTip);
+globeHost.appendChild(mapTip);
 
-const map = new WorldMap(mapHost, {
+function placeFromPoint(h: { lat: number; lon: number; tz: string; ocean: boolean }): SelectedPlace {
+  const near = nearestCity(h.lat, h.lon);
+  if (near && near.d < 40) {
+    return { name: near.city.name, detail: countryName(near.city.country), lat: near.city.lat, lon: near.city.lon, tz: near.city.tz };
+  }
+  const detail = h.ocean ? `océano · hora náutica ${h.tz.replace('Etc/', '')}` : near ? `cerca de ${near.city.name} (${countryName(near.city.country)})` : '';
+  return { name: fmtCoord(h.lat, h.lon), detail, lat: h.lat, lon: h.lon, tz: h.tz };
+}
+
+function setPoint(slot: 'A' | 'B', p: SelectedPlace) {
+  if (slot === 'A') setState({ place: p, slot: 'B' });
+  else setState({ placeB: p });
+}
+
+const globe = new Globe(globeHost, {
   onProgress: (p) => ($('map-status').textContent = `Calculando zonas horarias… ${Math.round(p * 100)} %`),
   onHover: (h) => showMapTip(h),
-  onClick: (h) => {
-    const near = nearestCity(h.lat, h.lon);
-    setState({
-      place: near && near.d < 40
-        ? { name: near.city.name, detail: countryName(near.city.country), lat: near.city.lat, lon: near.city.lon, tz: near.city.tz }
-        : { name: fmtCoord(h.lat, h.lon), detail: near ? `cerca de ${near.city.name} (${countryName(near.city.country)})` : '', lat: h.lat, lon: h.lon, tz: h.tz },
-    });
-    $('lugar').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  },
+  onClick: (h) => setPoint(state.slot, placeFromPoint(h)),
 });
 
-function showMapTip(h: HoverInfo | null) {
+/** Desfase de reloj (min) del escenario elegido en un lugar e instante. */
+function scenarioOffsetAt(p: SelectedPlace, t: number): number {
+  if (state.scenario === 'actual') return tzOffsetMinutes(p.tz, t);
+  // La hora aparente usa la ecuación del tiempo del propio instante, no la del mediodía.
+  if (state.scenario === 'apparent') return 4 * p.lon + sunParams(julianDay(t)).eot;
+  const day = t - (((t % 86_400_000) + 86_400_000) % 86_400_000);
+  return SCENARIO_BY_ID[state.scenario].offset(p, day, solarEvents(day, p.lat, p.lon));
+}
+
+function showMapTip(h: GlobeHover | null) {
   if (!h) {
     mapTip.hidden = true;
     return;
   }
-  if (h.ocean) {
-    mapTip.innerHTML = `<strong>${fmtCoord(h.lat, h.lon)}</strong><div class="muted">Océano (hora náutica ${h.tz.replace('Etc/', '')})</div>`;
-  } else {
-    const eot = sunParams(julianDay(state.dayMs + 43_200_000)).eot;
-    const shift = noonShift(h.tz, h.lon, { dayMs: state.dayMs, scenario: state.scenario, useEot: state.useEot }, eot);
-    const s = SCENARIO_BY_ID[state.scenario];
-    const ev = solarEvents(state.dayMs, h.lat, h.lon);
-    const off = s.offset({ lat: h.lat, lon: h.lon, tz: h.tz }, state.dayMs, ev);
-    mapTip.innerHTML = `
-      <strong>${fmtCoord(h.lat, h.lon)}</strong>
-      <div class="muted">${h.tz} · reloj ${formatUtcOffset(off)}</div>
-      <div>Mediodía solar a las <b>${clock(720 + shift)}</b></div>
-      <div>${shift >= 0 ? 'Reloj adelantado' : 'Reloj atrasado'} <b>${duration(shift)}</b> respecto al Sol</div>`;
-  }
+  const t = instant();
+  const utc = utcMinutes(t);
+  const off = tzOffsetMinutes(h.tz, t);
+  const mean = meanSolarTime(t, h.lon);
+  const app = apparentSolarTime(t, h.lon);
+  const legal = utc + off;
+  const eot = sunParams(julianDay(state.dayMs + 43_200_000)).eot;
+  const shift = noonShift(h.tz, h.lon, { dayMs: state.dayMs, scenario: state.scenario, useEot: state.useEot }, eot);
+  mapTip.innerHTML = `
+    <strong>${fmtCoord(h.lat, h.lon)}</strong>
+    <div class="muted">${h.ocean ? `Océano · hora náutica ${h.tz.replace('Etc/', '')}` : `${h.tz} · ${formatUtcOffset(off)}`}</div>
+    <div>Hora legal <b>${clock(legal)}</b> · solar media <b>${clock(mean)}</b> · aparente <b>${clock(app)}</b></div>
+    <div>Reloj − Sol: <b>${signedDuration(wrapDiff(legal - app))}</b></div>
+    <div class="muted">${SCENARIO_BY_ID[state.scenario].short}: el Sol culmina a las ${clock(720 + shift)} de reloj</div>
+    <div class="muted">Clic: fijar punto ${state.slot}</div>`;
   mapTip.hidden = false;
-  const w = mapHost.clientWidth;
+  const w = globeHost.clientWidth;
   mapTip.style.left = `${h.x + 14 + mapTip.offsetWidth > w ? h.x - mapTip.offsetWidth - 14 : h.x + 14}px`;
   mapTip.style.top = `${Math.max(0, h.y - 10)}px`;
 }
+
+function renderGlobe() {
+  globe.render({
+    dayMs: state.dayMs,
+    instant: instant(),
+    scenario: state.scenario,
+    useEot: state.useEot,
+    night: state.night,
+    a: { lat: state.place.lat, lon: state.place.lon, label: state.place.name },
+    b: state.placeB && { lat: state.placeB.lat, lon: state.placeB.lon, label: state.placeB.name },
+  });
+}
+
+function pointCard(slot: 'A' | 'B', p: SelectedPlace | undefined, t: number): string {
+  if (!p) {
+    return `<div class="pt pt-empty"><div class="pt-head"><span class="badge">${slot}</span><div><strong>Sin fijar</strong>
+      <div class="muted">Haz clic en el globo o busca una ciudad para fijar el punto ${slot} y comparar su hora con la de A.</div></div></div></div>`;
+  }
+  const utc = utcMinutes(t);
+  const off = tzOffsetMinutes(p.tz, t);
+  const legal = utc + off;
+  const mean = meanSolarTime(t, p.lon);
+  const app = apparentSolarTime(t, p.lon);
+  const day = t - (((t % 86_400_000) + 86_400_000) % 86_400_000);
+  const ev = solarEvents(day, p.lat, p.lon);
+  const scen = state.scenario === 'actual' ? '' : `<dt>Hora con «${SCENARIO_BY_ID[state.scenario].short}»</dt><dd>${clockSec(utc + scenarioOffsetAt(p, t))}</dd>`;
+  return `<div class="pt">
+    <div class="pt-head"><span class="badge">${slot}</span><div><strong>${p.name}</strong>
+      <div class="muted">${p.detail ? `${p.detail} · ` : ''}${fmtCoord(p.lat, p.lon)}</div></div></div>
+    <dl class="rows">
+      <dt>Hora legal</dt><dd>${clockSec(legal)} <small>${formatUtcOffset(off)}</small></dd>
+      ${scen}
+      <dt>Hora solar media</dt><dd>${clockSec(mean)}</dd>
+      <dt>Hora solar aparente</dt><dd>${clockSec(app)}</dd>
+      <dt>Reloj − Sol (aparente)</dt><dd>${signedHms(wrapDiff(legal - app))}</dd>
+      <dt>Mediodía solar (hora legal)</dt><dd>${clock(ev.noonUtc + tzOffsetMinutes(p.tz, day + ev.noonUtc * 60_000))}</dd>
+    </dl>
+    <div class="pt-actions">
+      <button type="button" class="chip" data-center="${slot}">Centrar en el globo</button>
+      ${slot === 'A' ? '<a class="chip" href="#lugar">Análisis anual ↓</a>' : '<button type="button" class="chip" data-swap>Analizar B</button><button type="button" class="chip" data-clear>Quitar B</button>'}
+    </div>
+  </div>`;
+}
+
+function renderPanel() {
+  const t = instant();
+  const a = state.place, b = state.placeB;
+  let cmp = '';
+  if (b) {
+    const solar = solarDifference(a.lon, b.lon);
+    const legal = wrapDiff(tzOffsetMinutes(b.tz, t) - tzOffsetMinutes(a.tz, t));
+    const mismatch = wrapDiff(legal - solar);
+    const km = haversineKm(a, b);
+    const bAtNoonA = 720 + solar;
+    cmp = `<div class="cmp">
+      <h3>Diferencias B − A</h3>
+      <dl class="rows">
+        <dt>Hora solar</dt><dd>${signedHms(solar)}</dd>
+        <dt class="sub">Δλ (4 min por grado)</dt><dd class="sub">${fmt1(wrapDiff(4 * (b.lon - a.lon)) / 4)}°</dd>
+        <dt>Hora legal</dt><dd>${signedHms(legal)}</dd>
+        <dt>Desajuste legal − solar</dt><dd>${signedHms(mismatch)}</dd>
+        <dt>Distancia ortodrómica</dt><dd>${fmtInt(km)} km</dd>
+      </dl>
+      <p class="muted small">Cuando en A son las 12:00 solares, en B son las ${clock(bAtNoonA)} solares.
+      ${Math.abs(mismatch) < 0.5 ? 'La diferencia legal coincide con la solar.' : `Respecto a A, los relojes de B van ${duration(mismatch)} ${mismatch > 0 ? 'más adelantados' : 'más atrasados'} de lo que dicta la diferencia de longitud.`}</p>
+    </div>`;
+  }
+  $('points-panel').innerHTML = pointCard('A', a, t) + pointCard('B', b, t) + cmp;
+}
+
+$('points-panel').addEventListener('click', (e) => {
+  const tgt = (e.target as HTMLElement).closest('button');
+  if (!tgt) return;
+  if (tgt.dataset.center) {
+    const p = tgt.dataset.center === 'A' ? state.place : state.placeB;
+    if (p) globe.centerOn(p.lat, p.lon);
+  } else if (tgt.hasAttribute('data-clear')) {
+    setState({ placeB: undefined, slot: 'B' });
+  } else if (tgt.hasAttribute('data-swap') && state.placeB) {
+    setState({ place: state.placeB, placeB: state.place });
+  }
+});
+
+$('slot-a').addEventListener('click', () => setState({ slot: 'A' }, { light: true }));
+$('slot-b').addEventListener('click', () => setState({ slot: 'B' }, { light: true }));
+$('tod').addEventListener('input', () => setState({ live: false, tod: Number($<HTMLInputElement>('tod').value) }, { light: true }));
+$('now-btn').addEventListener('click', () => setState({ live: true }, { light: true }));
+$('show-night').addEventListener('change', () => setState({ night: $<HTMLInputElement>('show-night').checked }, { light: true }));
+$('zoom-in').addEventListener('click', () => globe.zoomBy(1.4));
+$('zoom-out').addEventListener('click', () => globe.zoomBy(1 / 1.4));
+$('globe-reset').addEventListener('click', () => globe.centerOn(state.place.lat, state.place.lon, 1));
 
 function renderLegend() {
   const host = $('legend');
@@ -221,6 +380,29 @@ function renderLegend() {
   ends.innerHTML = '<span>← el Sol culmina antes de las 12:00</span><span>después de las 12:00 →</span>';
   bar.appendChild(ends);
   host.appendChild(bar);
+
+  // Sombra de noche: mezcla del color del océano con el azul nocturno.
+  const dark = isDark();
+  const base = dark ? [74, 74, 74] : [239, 239, 239];
+  const nightC = dark ? [2, 4, 10] : [12, 20, 44];
+  const mix = (a: number) => `rgb(${base.map((v, i) => Math.round(v * (1 - a) + nightC[i] * a)).join(',')})`;
+  const keys = document.createElement('div');
+  keys.className = 'legend-keys';
+  keys.innerHTML =
+    [
+      ['Día', 0],
+      ['Crepúsculo civil', NIGHT_ALPHA.civil],
+      ['Náutico', NIGHT_ALPHA.nautical],
+      ['Astronómico', NIGHT_ALPHA.astronomical],
+      ['Noche', NIGHT_ALPHA.night],
+    ]
+      .map(([l, a]) => `<span><span class="key-sw" style="background:${mix(a as number)}"></span>${l}</span>`)
+      .join('') +
+    '<span><span class="key-line"></span>12:00 solar aparente</span>' +
+    '<span><span class="key-line dash"></span>00:00 solar</span>' +
+    '<span><span class="key-sun"></span>Sol en el cénit</span>' +
+    '<span><span class="key-line ab"></span>Ortodrómica A–B</span>';
+  host.appendChild(keys);
 }
 
 // ---------- Ciudades ----------
@@ -240,56 +422,63 @@ function nearestCity(lat: number, lon: number): { city: City; d: number } | unde
   return best && { city: best, d: Math.sqrt(bd) * 111.2 };
 }
 
-// Buscador
-const search = $<HTMLInputElement>('search');
-const list = $<HTMLUListElement>('search-list');
-let matches: City[] = [];
-let active = -1;
+// Buscadores (combobox): el de la sección «Lugar» fija A; el del panel, el punto activo.
 const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-function renderMatches() {
-  list.innerHTML = '';
-  matches.forEach((c, i) => {
-    const li = document.createElement('li');
-    li.setAttribute('role', 'option');
-    li.setAttribute('aria-selected', String(i === active));
-    li.innerHTML = `${c.name} <small>${countryName(c.country)} · ${fmtInt(c.population)} hab.</small>`;
-    li.addEventListener('mousedown', (e) => {
-      e.preventDefault();
-      pickCity(c);
+function attachSearch(input: HTMLInputElement, list: HTMLUListElement, onPick: (c: City) => void) {
+  let matches: City[] = [];
+  let active = -1;
+  const render = () => {
+    list.innerHTML = '';
+    matches.forEach((c, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', String(i === active));
+      li.innerHTML = `${c.name} <small>${countryName(c.country)} · ${fmtInt(c.population)} hab.</small>`;
+      li.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        pick(c);
+      });
+      list.appendChild(li);
     });
-    list.appendChild(li);
-  });
-  list.hidden = matches.length === 0;
-  search.setAttribute('aria-expanded', String(!list.hidden));
-}
-function pickCity(c: City) {
-  search.value = '';
-  matches = [];
-  renderMatches();
-  setState({ place: { name: c.name, detail: countryName(c.country), lat: c.lat, lon: c.lon, tz: c.tz } });
-}
-search.addEventListener('input', () => {
-  const q = norm(search.value.trim());
-  active = -1;
-  matches = q.length < 2 ? [] : cities.filter((c) => norm(c.name).startsWith(q)).slice(0, 8);
-  if (q.length >= 3 && matches.length < 8) {
-    for (const c of cities) {
-      if (matches.length >= 8) break;
-      if (!matches.includes(c) && norm(c.name).includes(q)) matches.push(c);
+    list.hidden = matches.length === 0;
+    input.setAttribute('aria-expanded', String(!list.hidden));
+  };
+  const pick = (c: City) => {
+    input.value = '';
+    matches = [];
+    render();
+    onPick(c);
+  };
+  input.addEventListener('input', () => {
+    const q = norm(input.value.trim());
+    active = -1;
+    matches = q.length < 2 ? [] : cities.filter((c) => norm(c.name).startsWith(q)).slice(0, 8);
+    if (q.length >= 3 && matches.length < 8) {
+      for (const c of cities) {
+        if (matches.length >= 8) break;
+        if (!matches.includes(c) && norm(c.name).includes(q)) matches.push(c);
+      }
     }
-  }
-  renderMatches();
+    render();
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') active = Math.min(matches.length - 1, active + 1);
+    else if (e.key === 'ArrowUp') active = Math.max(0, active - 1);
+    else if (e.key === 'Enter' && matches.length) return pick(matches[Math.max(0, active)]);
+    else if (e.key === 'Escape') matches = [];
+    else return;
+    e.preventDefault();
+    render();
+  });
+  input.addEventListener('blur', () => setTimeout(() => ((matches = []), render()), 100));
+}
+const cityPlace = (c: City): SelectedPlace => ({ name: c.name, detail: countryName(c.country), lat: c.lat, lon: c.lon, tz: c.tz });
+attachSearch($<HTMLInputElement>('search'), $<HTMLUListElement>('search-list'), (c) => setState({ place: cityPlace(c) }));
+attachSearch($<HTMLInputElement>('search-pt'), $<HTMLUListElement>('search-pt-list'), (c) => {
+  const slot = state.slot;
+  setPoint(slot, cityPlace(c));
+  globe.centerOn(c.lat, c.lon);
 });
-search.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowDown') active = Math.min(matches.length - 1, active + 1);
-  else if (e.key === 'ArrowUp') active = Math.max(0, active - 1);
-  else if (e.key === 'Enter' && matches.length) pickCity(matches[Math.max(0, active)]);
-  else if (e.key === 'Escape') matches = [];
-  else return;
-  e.preventDefault();
-  renderMatches();
-});
-search.addEventListener('blur', () => setTimeout(() => ((matches = []), renderMatches()), 100));
 
 const examples = $('examples');
 for (const ex of EXAMPLES) {
@@ -297,7 +486,10 @@ for (const ex of EXAMPLES) {
   b.type = 'button';
   b.className = 'chip';
   b.textContent = ex.label;
-  b.addEventListener('click', () => setState({ place: { name: ex.name, detail: ex.detail, lat: ex.lat, lon: ex.lon, tz: ex.tz } }));
+  b.addEventListener('click', () => {
+    setState({ place: { name: ex.name, detail: ex.detail, lat: ex.lat, lon: ex.lon, tz: ex.tz } });
+    globe.centerOn(ex.lat, ex.lon);
+  });
   examples.appendChild(b);
 }
 
@@ -316,10 +508,7 @@ function renderLiveClocks() {
   const legal = utcMin + off;
   const mean = utcMin + meanSolarOffset(p.lon);
   const apparent = mean + eot;
-  const fmtSec = (m: number) => {
-    const s = ((Math.floor(m * 60) % 86_400) + 86_400) % 86_400;
-    return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  };
+  const fmtSec = clockSec;
   $('live-clocks').innerHTML =
     tile(`Hora legal ahora · ${p.name}`, fmtSec(legal), `${p.tz} · ${formatUtcOffset(off)}`) +
     tile('Hora solar media local', fmtSec(mean), `UTC + 4 min × ${fmt1(p.lon)}°`) +
@@ -463,9 +652,10 @@ function setState(patch: Partial<State>, opts: { light?: boolean; world?: boolea
   writeHash();
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(() => {
-    map.render({ dayMs: state.dayMs, scenario: state.scenario, useEot: state.useEot, selected: state.place });
-    renderWorldDay();
+    renderGlobe();
+    renderPanel();
     if (opts.light) return;
+    renderWorldDay();
     renderPlace();
     renderLiveClocks();
     renderWorldYear();
@@ -474,7 +664,7 @@ function setState(patch: Partial<State>, opts: { light?: boolean; world?: boolea
 
 initTheme(() => {
   renderLegend();
-  map.redraw();
+  globe.redraw();
   renderPlace();
   renderWorldDay();
 });
@@ -482,11 +672,24 @@ initTheme(() => {
 syncControls();
 renderLegend();
 renderLiveClocks();
-setInterval(renderLiveClocks, 1000);
+let lastMinute = -1;
+setInterval(() => {
+  renderLiveClocks();
+  if (!state.live) return;
+  renderPanel();
+  syncTod();
+  const m = Math.floor(Date.now() / 60_000);
+  if (m !== lastMinute) {
+    lastMinute = m;
+    renderGlobe();
+  }
+}, 1000);
 renderPlace();
+renderPanel();
 
-map.load().then(() => {
+globe.load().then(() => {
   $('map-status').remove();
+  globe.centerOn(state.place.lat, state.place.lon);
   setState({});
 });
 
@@ -496,6 +699,7 @@ loadCities().then((c) => {
   $('pop-cities').textContent = `${fmtInt(c.reduce((a, x) => a + x.population, 0) / 1e6)} millones`;
   renderWorldDay();
   renderWorldYear();
+  renderPanel();
 });
 
 let resizeT = 0;

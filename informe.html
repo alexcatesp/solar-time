@@ -17,6 +17,7 @@
         <nav class="site-nav" aria-label="Secciones">
           <a href="./index.html">Explorador</a>
           <a href="./informe.html" aria-current="page">Informe</a>
+          <a href="./fundamentos.html">Fundamentos</a>
         </nav>
         <button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar tema">Tema: auto</button>
       </div>
@@ -77,6 +78,9 @@
       </ol>
 
       <h2 id="astronomia">2. Fundamentos astronómicos</h2>
+      <p class="callout">Este informe resume la base documental del proyecto. El desarrollo completo de la
+        astronomía, la cronobiología, la historia y la tecnología (GPS, NTP, UTC), con todas las fuentes, está en
+        <a href="./fundamentos.html">Fundamentos</a>.</p>
       <h3>2.1 Tiempo solar aparente, tiempo solar medio y ecuación del tiempo</h3>
       <p>El <em>mediodía solar</em> es el instante en que el Sol cruza el meridiano local y alcanza su altura máxima.
         La <strong>hora solar aparente</strong> (la de un reloj de sol) toma ese instante como las 12:00 de cada día.
@@ -146,6 +150,11 @@ hora del reloj del mediodía solar = t_mediodía + desfase legal de la zona</div
       <p>En la práctica, una hora solar civil tendría que discretizarse: por municipio, por provincia o por franjas de
         longitud. Cualquier discretización vuelve a crear fronteras horarias, que es lo que hacen hoy los husos. La
         pregunta pasa a ser <em>qué tamaño de franja</em> y <em>dónde se centra</em>, no si debe haber franjas.</p>
+      <p>La objeción técnica que dio origen a los husos (calcular y coordinar horas locales distintas) ya no existe.
+        Un teléfono conoce su posición con unos metros de error y la hora UTC con precisión de milisegundos (NTP) o
+        nanosegundos (GNSS). A 40° de latitud, 5 m de error este-oeste equivalen a unos 0,014 s de hora solar, de modo
+        que el dispositivo puede calcular la hora solar local y convertir entre lugares sin intervención humana. Lo que
+        queda es una cuestión de convención social, no de técnica (Fundamentos, §4).</p>
 
       <h2 id="balance">5. Ventajas e inconvenientes</h2>
       <div class="table-scroll">
@@ -282,8 +291,9 @@ hora del reloj del mediodía solar = t_mediodía + desfase legal de la zona</div
         <li><strong>Hora legal.</strong> Base de datos IANA del navegador (<code>Intl.DateTimeFormat</code>). Las reglas
           de horario de verano son las reales de cada zona. Las horas «estándar» y «de verano» permanentes se toman como
           el menor y el mayor desfase del año.</li>
-        <li><strong>Geografía.</strong> Para el mapa, zona IANA por celda de 0,25° con <code>tz-lookup</code>, que es
-          aproximado cerca de las fronteras. Para las ciudades se usa la zona que asigna GeoNames.</li>
+        <li><strong>Geografía.</strong> Para el globo, zona IANA por celda de 0,25° con <code>tz-lookup</code>, que es
+          aproximado cerca de las fronteras, recortada por la costa de Natural Earth. La noche y los crepúsculos se
+          calculan píxel a píxel a partir del punto subsolar. Para las ciudades se usa la zona que asigna GeoNames.</li>
         <li><strong>Población.</strong> Ciudades GeoNames de 50 000 habitantes o más, excluidas las secciones de ciudad
           (PPLX) y los lugares históricos o abandonados. La definición de «población» varía entre países (municipio o
           aglomeración). No incluye la población rural, que suele seguir más el ciclo solar.</li>

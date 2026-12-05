@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explorador de la hora solar frente a la hora legal en todo el mundo: mapa, simulador de escenarios sin cambio de hora y análisis de población." />
+    <meta name="description" content="Explorador de la hora solar frente a la hora legal en todo el mundo: globo con la hora de cada meridiano, simulador de escenarios sin cambio de hora y análisis de población." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f2a600'/%3E%3Cpath d='M16 2v5M16 25v5M2 16h5M25 16h5' stroke='%23f2a600' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
     <title>Hora solar · Explorador</title>
   </head>
@@ -17,6 +17,7 @@
         <nav class="site-nav" aria-label="Secciones">
           <a href="./index.html" aria-current="page">Explorador</a>
           <a href="./informe.html">Informe</a>
+          <a href="./fundamentos.html">Fundamentos</a>
         </nav>
         <button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar tema">Tema: auto</button>
       </div>
@@ -63,19 +64,56 @@
     </div>
 
     <main>
-      <section class="block wrap" id="mapa">
-        <h2>¿A qué hora de reloj culmina el Sol?</h2>
-        <p class="lede" id="map-lede">
-          Diferencia entre el mediodía solar y las 12:00 de la hora legal. En rojo, el reloj va adelantado respecto al
-          Sol; en azul, atrasado. Las líneas finas son los meridianos centrales de los husos teóricos (cada 15°). Haz
-          clic en tierra para analizar ese lugar.
+      <section class="block wrap" id="globo">
+        <h2>La hora de cada meridiano</h2>
+        <p class="lede">
+          Cada meridiano tiene su propia hora solar: 4 minutos por grado de longitud. El color indica a qué hora de
+          reloj culmina el Sol en cada lugar con el escenario elegido (rojo: reloj adelantado respecto al Sol; azul:
+          atrasado). La línea azul marca el meridiano donde en este instante son las 12:00 solares, y las etiquetas,
+          la hora solar media de cada meridiano múltiplo de 15°. Arrastra para girar, usa la rueda o pellizca para
+          acercar y haz clic para fijar el punto A o el B.
         </p>
-        <div class="card">
-          <div class="map-wrap" id="map">
-            <div class="map-status" id="map-status">Calculando zonas horarias…</div>
+        <div class="globe-layout">
+          <div class="card globe-card">
+            <div class="globe-toolbar">
+              <div class="seg" role="group" aria-label="Punto que fija el clic en el globo">
+                <span class="muted">El clic fija</span>
+                <button type="button" class="chip" id="slot-a" aria-pressed="false">Punto A</button>
+                <button type="button" class="chip" id="slot-b" aria-pressed="true">Punto B</button>
+              </div>
+              <div class="seg">
+                <label for="tod" class="muted">Instante</label>
+                <input type="range" id="tod" min="0" max="1439" step="1" aria-describedby="tod-label" />
+                <output id="tod-label" for="tod">—</output>
+                <button type="button" class="chip" id="now-btn" aria-pressed="true">Ahora</button>
+              </div>
+              <label class="check"><input type="checkbox" id="show-night" checked /> Noche y crepúsculos</label>
+              <div class="seg zoom">
+                <button type="button" class="icon-btn" id="zoom-in" aria-label="Acercar">+</button>
+                <button type="button" class="icon-btn" id="zoom-out" aria-label="Alejar">−</button>
+                <button type="button" class="chip" id="globe-reset">Restablecer vista</button>
+              </div>
+            </div>
+            <div class="globe-wrap" id="globe">
+              <div class="map-status" id="map-status">Calculando zonas horarias…</div>
+            </div>
+            <div class="legend" id="legend"></div>
           </div>
-          <div class="legend" id="legend"></div>
+          <aside class="card points-panel" aria-label="Puntos A y B">
+            <div class="search panel-search">
+              <input type="search" id="search-pt" placeholder="Buscar ciudad para el punto B" autocomplete="off" aria-label="Buscar ciudad para el punto activo" role="combobox" aria-expanded="false" aria-controls="search-pt-list" />
+              <ul id="search-pt-list" role="listbox" hidden></ul>
+            </div>
+            <div id="points-panel"></div>
+          </aside>
         </div>
+        <p class="note">
+          Hora legal: la vigente en el instante elegido según la base de datos IANA del navegador. Hora solar media:
+          UTC + 4 min × longitud. Hora solar aparente: la media más la ecuación del tiempo (la de un reloj de sol). La
+          diferencia solar entre dos puntos depende solo de su diferencia de longitud. La sombra usa la altura del
+          centro del Sol: día por encima de −0,833°, crepúsculo civil hasta −6°, náutico hasta −12° y astronómico
+          hasta −18°. Fundamentos y fuentes en <a href="./fundamentos.html">Fundamentos</a>.
+        </p>
       </section>
 
       <section class="block wrap" id="lugar">
