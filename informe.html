@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Informe técnico: hora solar frente a hora legal. Fundamentos astronómicos, historia, evidencia sobre el cambio de hora y resultados de un modelo mundial de escenarios." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f2a600'/%3E%3Cpath d='M16 2v5M16 25v5M2 16h5M25 16h5' stroke='%23f2a600' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Hora solar · Informe</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#f2a600" /><path d="M16 2v5M16 25v5M2 16h5M25 16h5" stroke="#f2a600" stroke-width="2.5" stroke-linecap="round" /></svg>
+          Hora solar
+        </a>
+        <nav class="site-nav" aria-label="Secciones">
+          <a href="./index.html">Explorador</a>
+          <a href="./informe.html" aria-current="page">Informe</a>
+        </nav>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar tema">Tema: auto</button>
+      </div>
+    </header>
+
+    <article class="report">
+      <h1>Hora solar frente a hora legal</h1>
+      <p class="subtitle">
+        Fundamentos, evidencia y escenarios para un reloj alineado con el Sol · Informe técnico, versión 0.1 ·
+        diciembre de 2026. Las cifras marcadas en <span class="live">negrita tabular</span> se calculan en tu navegador
+        con el mismo código que el <a href="./index.html">explorador</a> (año de referencia
+        <span class="live" data-k="year">—</span>).
+      </p>
+
+      <div class="abstract">
+        <p><strong>Resumen.</strong> La hora legal de casi todo el mundo se define por husos horarios que son decisiones
+          políticas: agrupan territorios de cientos o miles de kilómetros bajo un mismo reloj y, en muchos países, lo
+          desplazan una hora en verano. Analizamos la alternativa extrema: una hora solar local en la que las 12:00
+          coinciden con el paso del Sol por el meridiano de cada lugar. Esa hora existe y fue la norma hasta finales
+          del siglo XIX. Varía de forma continua con la longitud (4 minutos por grado, unos
+          <span class="live" data-k="s-per-km">—</span> segundos por kilómetro en la latitud de Madrid).</p>
+        <p>Con un modelo astronómico (NOAA/Meeus) aplicado a <span class="live" data-k="n-cities">—</span> ciudades
+          que suman <span class="live" data-k="pop">—</span> de habitantes, estimamos que con la hora legal actual el
+          Sol culmina por término medio a <span class="live" data-k="abs-actual">—</span> de las 12:00 (en valor
+          absoluto). Con husos naturales de 15° ese desfase sería de <span class="live" data-k="abs-natural">—</span>.</p>
+        <p>La evidencia empírica indica que el ahorro eléctrico del horario de verano es pequeño: un 0,34 % en los días
+          en que se aplica, según un metaanálisis. En cambio, el cambio de primavera se asocia a un aumento transitorio
+          de accidentes mortales, y vivir con el reloj adelantado respecto al Sol se asocia a menos sueño y a peores
+          resultados económicos. El modelo muestra además que, con horarios sociales anclados al reloj, un reloj
+          adelantado maximiza la luz de tarde a costa de mañanas oscuras: el debate no es astronómico sino de
+          horarios. Concluimos que la hora solar estricta no es práctica como hora civil única, pero que sus objetivos
+          se alcanzan casi por completo con husos alineados con la longitud y sin cambio estacional. Los
+          ajustes de temporada pueden trasladarse a los horarios de actividad en lugar de al reloj.</p>
+      </div>
+
+      <h2>Contenido</h2>
+      <ol class="toc">
+        <li><a href="#preguntas">Preguntas de investigación</a></li>
+        <li><a href="#astronomia">Fundamentos astronómicos</a></li>
+        <li><a href="#historia">Breve historia de la hora legal</a></li>
+        <li><a href="#continuo">¿Tantas horas como meridianos?</a></li>
+        <li><a href="#balance">Ventajas e inconvenientes</a></li>
+        <li><a href="#economia">Economía y cambio estacional</a></li>
+        <li><a href="#resultados">Resultados del modelo</a></li>
+        <li><a href="#propuesta">Propuestas de diseño</a></li>
+        <li><a href="#metodologia">Metodología y limitaciones</a></li>
+        <li><a href="#conclusiones">Conclusiones</a></li>
+        <li><a href="#referencias">Referencias</a></li>
+      </ol>
+
+      <h2 id="preguntas">1. Preguntas de investigación</h2>
+      <ol>
+        <li><strong>P1.</strong> ¿Existe ya una hora definida por el paso del Sol por el meridiano local?</li>
+        <li><strong>P2.</strong> ¿Implicaría tantas horas locales como meridianos?</li>
+        <li><strong>P3.</strong> ¿Sería, en conjunto, una ventaja o un inconveniente?</li>
+        <li><strong>P4.</strong> ¿Qué supondría para la economía de un país que hoy justifica el cambio de hora estacional?</li>
+        <li><strong>P5.</strong> ¿Qué diseño de hora civil recoge mejor los beneficios de la hora solar a un coste razonable?</li>
+      </ol>
+
+      <h2 id="astronomia">2. Fundamentos astronómicos</h2>
+      <h3>2.1 Tiempo solar aparente, tiempo solar medio y ecuación del tiempo</h3>
+      <p>El <em>mediodía solar</em> es el instante en que el Sol cruza el meridiano local y alcanza su altura máxima.
+        La <strong>hora solar aparente</strong> (la de un reloj de sol) toma ese instante como las 12:00 de cada día.
+        Sus «días» no duran siempre 24 h, por dos motivos: la órbita terrestre es elíptica (excentricidad ≈ 0,0167) y
+        el eje de rotación está inclinado unos 23,44° respecto al plano de la órbita.</p>
+      <p>La <strong>hora solar media</strong> promedia ese movimiento con un Sol ficticio que avanza uniformemente.
+        La diferencia entre ambas es la <strong>ecuación del tiempo</strong> (EoT). Para el año de referencia oscila
+        entre <span class="live" data-k="eot-min">—</span> (<span class="live" data-k="eot-min-date">—</span>) y
+        <span class="live" data-k="eot-max">—</span> (<span class="live" data-k="eot-max-date">—</span>). La duración
+        del día solar aparente varía entre unos <span class="live" data-k="day-min">—</span> y
+        <span class="live" data-k="day-max">—</span>.</p>
+      <div class="formula">EoT = hora solar aparente − hora solar media
+EoT ≈ 4·[ y·sin 2L₀ − 2e·sin M + 4e·y·sin M·cos 2L₀ − ½y²·sin 4L₀ − 5⁄4·e²·sin 2M ]   (minutos, ángulos en grados)
+   con y = tan²(ε/2), L₀ longitud media del Sol, M anomalía media, e excentricidad, ε oblicuidad</div>
+      <figure>
+        <div class="chart-host" id="fig-eot"></div>
+        <figcaption>Figura 1. Ecuación del tiempo a lo largo del año de referencia. Valores positivos: el reloj de sol va
+          por delante de la hora solar media. Cálculo propio (NOAA/Meeus).</figcaption>
+      </figure>
+
+      <h3>2.2 Longitud y hora</h3>
+      <p>La Tierra gira 360° en 24 h, es decir, 15° por hora o 1° cada 4 minutos. El mediodía solar en UTC de un
+        lugar de longitud λ (positiva al este) es:</p>
+      <div class="formula">t_mediodía (UTC) = 12:00 − 4 min·λ − EoT
+hora del reloj del mediodía solar = t_mediodía + desfase legal de la zona</div>
+      <p>A lo largo de un paralelo, un grado de longitud mide 111,32 km·cos φ. A 40° N (Madrid) son unos
+        <span class="live" data-k="km-per-deg">—</span> km, de modo que cada kilómetro hacia el este adelanta el
+        mediodía solar <span class="live" data-k="s-per-km">—</span> s. En el ecuador la cifra baja a
+        <span class="live" data-k="s-per-km-eq">—</span> s/km.</p>
+
+      <h3>2.3 Orto, ocaso y duración del día</h3>
+      <p>El orto y el ocaso se definen cuando el centro del Sol está a −0,833° de altura: 34′ de refracción
+        atmosférica media más 16′ de semidiámetro. El ángulo horario H₀ se obtiene de</p>
+      <div class="formula">cos H₀ = (sin(−0,833°) − sin φ·sin δ) / (cos φ·cos δ)        orto/ocaso = mediodía ∓ 4 min·H₀</div>
+      <p>Aquí δ es la declinación solar. Si |cos H₀| > 1 hay noche o día polar. La hora del reloj no cambia la
+        duración del día; solo decide <em>a qué horas</em> del reloj caen la luz y la oscuridad. Ese reparto es lo
+        único que cambia de un escenario a otro.</p>
+
+      <h2 id="historia">3. Breve historia de la hora legal</h2>
+      <ul>
+        <li><strong>Hasta el siglo XIX</strong>, cada ciudad usaba su hora media local. Madrid usó oficialmente la
+          suya hasta 1900 (Planesas, 2013).</li>
+        <li><strong>El ferrocarril</strong> obligó a unificar: los ferrocarriles británicos adoptaron la hora de
+          Greenwich en la década de 1840, y los estadounidenses implantaron sus husos el 18 de noviembre de 1883.</li>
+        <li><strong>La Conferencia Internacional del Meridiano</strong> (Washington, 1884) fijó Greenwich como
+          meridiano de origen. El sistema de husos de 15° se fue adoptando después, país a país.</li>
+        <li><strong>España</strong> adoptó la hora de Greenwich el 1 de enero de 1901. Por la Orden de 7 de marzo de
+          1940 adelantó la hora legal 60 minutos y quedó en UTC+1, alineada con Europa central, pese a que casi toda la
+          España peninsular está al oeste de Greenwich. Canarias usa UTC±0.</li>
+        <li><strong>El horario de verano</strong> se introdujo de forma generalizada por primera vez en Alemania y
+          Austria-Hungría en 1916, como medida de ahorro de carbón en tiempo de guerra. En la UE está armonizado por la
+          Directiva 2000/84/CE: del último domingo de marzo al último domingo de octubre.</li>
+        <li><strong>Decisiones recientes</strong> muestran el carácter político del huso. Venezuela usó UTC−4:30 entre
+          2007 y 2016. Rusia mantuvo una hora de verano permanente en 2011 y volvió a la de invierno en 2014. Turquía
+          fijó UTC+3 en 2016. México suprimió el horario de verano en la mayor parte del país en 2022. China usa un único
+          huso (UTC+8) en un territorio de más de 60° de longitud.</li>
+      </ul>
+
+      <h2 id="continuo">4. ¿Tantas horas como meridianos?</h2>
+      <p>Sí. Una hora solar local es una <strong>función continua de la longitud</strong>: no hay un número finito de
+        horas locales, sino una por meridiano, y dos puntos separados unos metros en dirección este-oeste tienen horas
+        distintas. Ejemplos con la hora solar media:</p>
+      <div class="table-scroll" id="tab-spain"></div>
+      <p class="note">Tabla 1. Ciudades españolas. Mediodía solar en hora legal actual (mínimo y máximo del año, con
+        horario de verano y EoT) y desfase permanente de la hora estándar respecto a la hora solar media. Cálculo
+        propio.</p>
+      <p>En la práctica, una hora solar civil tendría que discretizarse: por municipio, por provincia o por franjas de
+        longitud. Cualquier discretización vuelve a crear fronteras horarias, que es lo que hacen hoy los husos. La
+        pregunta pasa a ser <em>qué tamaño de franja</em> y <em>dónde se centra</em>, no si debe haber franjas.</p>
+
+      <h2 id="balance">5. Ventajas e inconvenientes</h2>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Dimensión</th><th style="text-align:left">A favor de la hora solar</th><th style="text-align:left">En contra</th></tr></thead>
+          <tbody>
+            <tr><td>Biología y salud</td><td style="text-align:left;white-space:normal">El reloj circadiano humano se sincroniza con la luz solar, no con el reloj civil. En Alemania, el cronotipo sigue el gradiente este-oeste de la hora solar dentro de un mismo huso (Roenneberg et al., 2007). Alinear reloj y Sol reduce el <em>jet lag</em> social.</td><td style="text-align:left;white-space:normal">Los hábitos sociales (horarios de trabajo y de escuela) también pesan, y en las ciudades el vínculo con la luz natural se debilita (Roenneberg et al., 2007).</td></tr>
+            <tr><td>Economía</td><td style="text-align:left;white-space:normal">En el lado de ocaso tardío de las fronteras de huso en EE. UU. se duerme menos y los salarios son ~3 % más bajos (Giuntella y Mazzonna, 2019).</td><td style="text-align:left;white-space:normal">Coste de transición: software, contratos, horarios de transporte y de mercados, señalización.</td></tr>
+            <tr><td>Coordinación</td><td style="text-align:left;white-space:normal">Hoy los relojes se sincronizan solos (NTP, GNSS, redes móviles): convertir entre horas locales es trivial para una máquina.</td><td style="text-align:left;white-space:normal">Para las personas no lo es. «Quedamos a las 10» entre dos ciudades exigiría conversiones constantes, y los horarios de transporte, radio y televisión o reuniones a distancia ganan en complejidad. Es la razón histórica de los husos.</td></tr>
+            <tr><td>Seguridad</td><td style="text-align:left;white-space:normal">Se eliminan los cambios bruscos: tras el cambio de primavera los accidentes mortales suben ~6 % durante una semana en EE. UU. (Fritz et al., 2020).</td><td style="text-align:left;white-space:normal">Una hora solar estricta no añade seguridad respecto a una hora fija bien elegida.</td></tr>
+            <tr><td>Legibilidad</td><td style="text-align:left;white-space:normal">Las 12:00 significan de verdad mediodía; las horas del Sol se pueden predecir.</td><td style="text-align:left;white-space:normal">La hora aparente cambia la duración del día de reloj (hasta ±30 s), algo inaceptable para la metrología civil. La hora media lo evita.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="economia">6. Economía y cambio estacional</h2>
+      <h3>6.1 El argumento energético</h3>
+      <p>La justificación histórica del horario de verano es desplazar la actividad hacia las horas de luz para ahorrar
+        en iluminación. La evidencia moderna reduce mucho ese beneficio:</p>
+      <ul>
+        <li>Un metaanálisis de 162 estimaciones de 44 estudios encuentra un ahorro medio de electricidad del
+          <strong>0,34 %</strong> en los días con horario de verano. El ahorro es mayor lejos del ecuador, y en las
+          regiones subtropicales el consumo aumenta (Havranek, Herman e Irsova, 2018).</li>
+        <li>Un experimento natural en Indiana (más de 7 millones de lecturas mensuales) estima que el horario de verano
+          <strong>aumenta</strong> la demanda eléctrica residencial en torno a un 1 %, porque la climatización
+          compensa con creces el ahorro en iluminación (Kotchen y Grant, 2011).</li>
+      </ul>
+      <p>La iluminación es hoy una fracción mucho menor del consumo que en 1916, por la tecnología LED y por el peso de
+        la climatización. Las cifras de ahorro de las administraciones suelen referirse solo a la iluminación y deben
+        leerse en ese contexto.</p>
+
+      <h3>6.2 Costes del cambio</h3>
+      <ul>
+        <li><strong>Salud.</strong> En Míchigan, los ingresos por infarto agudo de miocardio subieron alrededor de un
+          25 % el lunes posterior al cambio de primavera, aunque el total semanal no varió. El cambio adelanta eventos
+          en lugar de añadirlos (Sandhu, Seth y Gurm, 2014).</li>
+        <li><strong>Tráfico.</strong> Los accidentes mortales aumentan alrededor de un 6 % la semana siguiente al cambio
+          de primavera. El efecto es mayor en el extremo occidental de cada huso (Fritz et al., 2020).</li>
+        <li><strong>Preferencias.</strong> La consulta pública de la Comisión Europea de 2018 recibió 4,6 millones de
+          respuestas, el 84 % favorables a suprimir el cambio. Es una muestra autoseleccionada, no una encuesta
+          representativa.</li>
+      </ul>
+
+      <h3>6.3 Situación institucional</h3>
+      <p>La Comisión propuso en 2018 suprimir el cambio estacional y dejar que cada Estado eligiera su hora
+        permanente: COM(2018) 639. El Parlamento Europeo respaldó la propuesta en marzo de 2019, pero el Consejo no
+        alcanzó una posición común. En octubre de 2025, el Gobierno de España pidió reactivar el expediente con el
+        objetivo de acabar con el cambio a partir de 2026, y la Comisión se mostró favorable. En las fuentes consultadas
+        para este informe no consta un acuerdo final del Consejo.</p>
+
+      <div class="callout">
+        <strong>Clave para P4.</strong> El horario de verano no es más que un adelanto coordinado de todos los horarios
+        sociales en una hora durante parte del año. Con un reloj alineado con el Sol, ese beneficio (más luz por la
+        tarde en verano) puede obtenerse ajustando los horarios de actividad: jornada intensiva, horarios estivales de
+        comercios y administraciones. Así se evita mover el reloj, que es un estándar de medida. El coste económico de
+        abandonar el cambio estacional es, según la evidencia disponible, pequeño. Los costes de transición dependen
+        sobre todo de la complejidad del nuevo esquema.
+      </div>
+
+      <h2 id="resultados">7. Resultados del modelo</h2>
+      <p>Aplicamos seis escenarios de hora civil a todas las ciudades del conjunto de datos y a cada semana del año de
+        referencia. Usamos un horario social fijo: vigilia de 07:00 a 23:00 y «tarde» desde las 18:00. Las medias se
+        ponderan por población.</p>
+      <div class="table-scroll" id="tab-world"><span class="progress">Calculando…</span></div>
+      <p class="note">Tabla 2. Métricas anuales por habitante. «Desfase medio»: media anual de |mediodía solar de reloj
+        − 12:00|. «Oscuridad en vigilia»: horas al año con el Sol bajo el horizonte entre las 07:00 y las 23:00. «Luz de
+        tarde»: horas de Sol entre las 18:00 y las 23:00.</p>
+      <p>Lectura de la tabla: con la hora legal actual, el desfase medio es de
+        <span class="live" data-k="abs-actual">—</span>. Con husos naturales cae a
+        <span class="live" data-k="abs-natural">—</span>, porque se corrigen los husos desplazados hacia el este, como
+        el de España o el de China occidental. La hora de verano permanente maximiza la luz de tarde
+        (<span class="live" data-k="eve-summer">—</span> h por persona y año, frente a
+        <span class="live" data-k="eve-standard">—</span> h con la hora de invierno permanente). A cambio, aumenta
+        los días en que se amanece después de levantarse (<span class="live" data-k="late-summer">—</span> frente a
+        <span class="live" data-k="late-standard">—</span>; con hora solar aparente serían
+        <span class="live" data-k="late-apparent">—</span>).</p>
+
+      <h3>7.1 Un resultado contraintuitivo: la hora solar no maximiza la luz útil</h3>
+      <p>Con un horario social fijo de 07:00 a 23:00, la oscuridad durante la vigilia es <strong>mínima</strong> con la
+        hora de verano permanente (<span class="live" data-k="dark-summer">—</span> h por persona y año) y
+        <strong>máxima</strong> con los escenarios más alineados con el Sol: husos naturales y horas solares, entre
+        <span class="live" data-k="dark-apparent">—</span> y <span class="live" data-k="dark-natural">—</span> h. La razón
+        es geométrica: la luz diurna es simétrica respecto al mediodía solar, pero una jornada de vigilia de 07:00 a
+        23:00 está centrada en las <strong>15:00</strong>. Cuanto más adelantado va el reloj respecto al Sol, más se
+        acerca el centro de la luz al centro de la vigilia. Por eso los relojes adelantados son tan atractivos
+        políticamente: «regalan» tardes luminosas.</p>
+      <p>Dos matices invierten la lectura:</p>
+      <ul>
+        <li><strong>No toda la luz vale igual.</strong> Para el reloj circadiano, la luz relevante es la de la mañana, al
+          despertar. La oscuridad de tarde sirve para conciliar el sueño (Roenneberg et al., 2007). La métrica «días con
+          orto tras levantarse» capta ese efecto, y en ella las horas solares son las mejores y la hora de verano la
+          peor.</li>
+        <li><strong>Lo que importa es el horario respecto al Sol, no la etiqueta del reloj.</strong> Adelantar el reloj
+          una hora equivale exactamente a adelantar una hora todos los horarios. Una sociedad con hora solar que
+          quisiera la luz de tarde de la hora de verano solo tendría que empezar su jornada una hora antes, como hacen
+          muchas actividades en verano. La diferencia es que el ajuste sería explícito, sectorial y reversible, sin
+          tocar el estándar de medida.</li>
+      </ul>
+      <figure>
+        <div class="chart-host" id="fig-hist"></div>
+        <figcaption>Figura 2. Distribución de la población urbana según el desfase del mediodía solar respecto a las
+          12:00 de la hora legal actual, el <span data-k="solstice-date">—</span>. La mediana es
+          <span class="live" data-k="median-winter">—</span>, y el <span class="live" data-k="after13-winter">—</span>
+          de la población vive con el Sol culminando después de las 13:00.</figcaption>
+      </figure>
+      <figure>
+        <div class="chart-host" id="fig-coruna"></div>
+        <figcaption>Figura 3. A Coruña con hora solar media local: orto (naranja), mediodía solar (azul) y ocaso
+          (aguamarina). La línea gris es el mediodía con la hora legal actual, que llega a caer hacia las
+          <span class="live" data-k="coruna-max">—</span>.</figcaption>
+      </figure>
+
+      <h2 id="propuesta">8. Propuestas de diseño</h2>
+      <ol>
+        <li><strong>Hora solar local estricta</strong> (aparente o media). Máximo alineamiento, pero coordinación
+          inviable para la vida cotidiana. Como hora civil: descartada. Como información (relojes duales, apps), útil.</li>
+        <li><strong>Husos naturales de 15° sin cambio estacional.</strong> El desfase máximo respecto al Sol queda
+          acotado a ±30 min (más la EoT) y se mantiene un número pequeño de zonas. Para la España peninsular y Baleares
+          supondría UTC±0, la hora de Portugal y Reino Unido en invierno. Es la opción que mejor equilibra objetivos.</li>
+        <li><strong>Hora estándar permanente del huso actual.</strong> Elimina los costes del cambio, pero deja el
+          desfase estructural (en España, <span class="live" data-k="dev-madrid">—</span> en Madrid y <span class="live" data-k="dev-coruna">—</span> en A Coruña).</li>
+        <li><strong>Doble hora.</strong> UTC (o la hora del huso) para coordinación técnica e internacional, y hora solar
+          local como referencia social, con horarios publicados en hora solar. Técnicamente viable hoy; su coste es
+          cultural y regulatorio.</li>
+        <li><strong>Ajuste estacional de horarios, no de relojes.</strong> Complemento de cualquiera de las anteriores:
+          la jornada de verano adelanta la actividad sin tocar el reloj.</li>
+      </ol>
+
+      <h2 id="metodologia">9. Metodología y limitaciones</h2>
+      <ul>
+        <li><strong>Astronomía.</strong> Algoritmos de la NOAA (basados en Meeus, 1998) para la EoT, la declinación, el
+          mediodía, el orto y el ocaso. Iteramos el mediodía y refinamos orto y ocaso con la declinación de su propio
+          instante. Verificado con pruebas automáticas contra efemérides publicadas (error &lt; 2 min).</li>
+        <li><strong>Hora legal.</strong> Base de datos IANA del navegador (<code>Intl.DateTimeFormat</code>). Las reglas
+          de horario de verano son las reales de cada zona. Las horas «estándar» y «de verano» permanentes se toman como
+          el menor y el mayor desfase del año.</li>
+        <li><strong>Geografía.</strong> Para el mapa, zona IANA por celda de 0,25° con <code>tz-lookup</code>, que es
+          aproximado cerca de las fronteras. Para las ciudades se usa la zona que asigna GeoNames.</li>
+        <li><strong>Población.</strong> Ciudades GeoNames de 50 000 habitantes o más, excluidas las secciones de ciudad
+          (PPLX) y los lugares históricos o abandonados. La definición de «población» varía entre países (municipio o
+          aglomeración). No incluye la población rural, que suele seguir más el ciclo solar.</li>
+        <li><strong>Horario social.</strong> Igual en todo el mundo (07:00–23:00). Es una simplificación deliberada para
+          aislar el efecto del reloj. En la realidad, los horarios se adaptan en parte a la hora solar, como ocurre en
+          España con comidas y cenas tardías.</li>
+        <li><strong>Luz.</strong> Orto y ocaso geométricos con refracción estándar. No modelamos el crepúsculo, la
+          nubosidad ni el relieve.</li>
+      </ul>
+
+      <h2 id="conclusiones">10. Conclusiones</h2>
+      <ol>
+        <li><strong>P1.</strong> Sí. La hora solar aparente (reloj de sol) y la hora media local existieron como horas
+          civiles hasta finales del siglo XIX y se siguen usando en astronomía y navegación.</li>
+        <li><strong>P2.</strong> Sí. Es un continuo: 4 min por grado de longitud. Cualquier uso civil exige discretizarla,
+          lo que reintroduce fronteras horarias.</li>
+        <li><strong>P3.</strong> Como hora civil única, el coste de coordinación supera al beneficio. Los beneficios
+          biológicos (luz matinal, menos <em>jet lag</em> social) son reales y se capturan casi por completo con husos
+          alineados con la longitud. Su coste es menos luz por la tarde si los horarios sociales no se reajustan.</li>
+        <li><strong>P4.</strong> El ahorro energético del cambio estacional es pequeño o nulo y sus costes de salud y
+          seguridad son medibles. Una economía que hoy lo justifica perdería poco al suprimirlo, y puede obtener la luz
+          de tarde estival moviendo los horarios en vez del reloj.</li>
+        <li><strong>P5.</strong> El mejor compromiso es una hora fija todo el año, del huso natural por longitud,
+          complementada con horarios de actividad estacionales.</li>
+      </ol>
+
+      <h2 id="referencias">Referencias</h2>
+      <ol class="refs">
+        <li>Comisión Europea (2018). <em>Summertime Consultation: 84% want Europe to stop changing the clock</em>. Nota de prensa, 31 de agosto de 2018. <a href="https://transport.ec.europa.eu/transport-themes/summertime_en">transport.ec.europa.eu</a></li>
+        <li>Comisión Europea (2018). Propuesta de Directiva relativa a la supresión de los cambios de hora estacionales, COM(2018) 639 final.</li>
+        <li>Directiva 2000/84/CE del Parlamento Europeo y del Consejo, de 19 de enero de 2001, relativa a las disposiciones sobre la hora de verano.</li>
+        <li>Fritz, J., VoPham, T., Wright, K. P. y Vetter, C. (2020). A chronobiological evaluation of the acute effects of daylight saving time on traffic accident risk. <em>Current Biology</em>, 30(4), 729–735.</li>
+        <li>GeoNames (2026). <em>cities15000</em>. CC BY 4.0. <a href="https://www.geonames.org">geonames.org</a></li>
+        <li>Giuntella, O. y Mazzonna, F. (2019). Sunset time and the economic effects of social jetlag: evidence from US time zone borders. <em>Journal of Health Economics</em>, 65, 210–226. doi:10.1016/j.jhealeco.2019.03.007</li>
+        <li>Havranek, T., Herman, D. e Irsova, Z. (2018). Does daylight saving save electricity? A meta-analysis. <em>The Energy Journal</em>, 39(2), 35–61. doi:10.5547/01956574.39.2.thav</li>
+        <li>Kotchen, M. J. y Grant, L. E. (2011). Does daylight saving time save energy? Evidence from a natural experiment in Indiana. <em>Review of Economics and Statistics</em>, 93(4), 1172–1185.</li>
+        <li>Meeus, J. (1998). <em>Astronomical Algorithms</em> (2.ª ed.). Willmann-Bell.</li>
+        <li>NOAA Global Monitoring Laboratory. <em>NOAA Solar Calculator</em>. <a href="https://gml.noaa.gov/grad/solcalc/">gml.noaa.gov/grad/solcalc</a></li>
+        <li>Orden de 7 de marzo de 1940 sobre adelanto de la hora legal. <em>Boletín Oficial del Estado</em>, 68, 8 de marzo de 1940. <a href="https://www.boe.es/gazeta/dias/1940/03/08/pdfs/BOE-1940-68.pdf">boe.es</a></li>
+        <li>Planesas, P. (2013). La hora oficial en España y sus cambios. <em>Anuario del Observatorio Astronómico de Madrid</em>. Instituto Geográfico Nacional. <a href="https://astronomia.ign.es/rknowsys-theme/images/webAstro/paginas/documentos/Anuario/lahoraoficialenespana.pdf">astronomia.ign.es</a></li>
+        <li>Roenneberg, T., Kumar, C. J. y Merrow, M. (2007). The human circadian clock entrains to sun time. <em>Current Biology</em>, 17(2), R44–R45.</li>
+        <li>Sandhu, A., Seth, M. y Gurm, H. S. (2014). Daylight savings time and myocardial infarction. <em>Open Heart</em>, 1(1), e000019.</li>
+        <li>elDiario.es (20 de octubre de 2025). El Gobierno propone a la Unión Europea acabar con el cambio de hora a partir de 2026. <a href="https://www.eldiario.es/politica/espana-propone-union-europea-acabar-cambio-hora-estacional_1_12697060.html">eldiario.es</a></li>
+      </ol>
+    </article>
+
+    <footer class="site-footer">
+      <div class="wrap">Informe generado a partir del código abierto de este proyecto. Las cifras en vivo dependen de la base de datos de zonas horarias de tu navegador.</div>
+    </footer>
+    <script type="module" src="/src/report.ts"></script>
+  </body>
+</html>

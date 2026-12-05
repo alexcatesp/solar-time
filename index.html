@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explorador de la hora solar frente a la hora legal en todo el mundo: mapa, simulador de escenarios sin cambio de hora y análisis de población." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f2a600'/%3E%3Cpath d='M16 2v5M16 25v5M2 16h5M25 16h5' stroke='%23f2a600' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Hora solar · Explorador</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#f2a600" /><path d="M16 2v5M16 25v5M2 16h5M25 16h5" stroke="#f2a600" stroke-width="2.5" stroke-linecap="round" /></svg>
+          Hora solar
+        </a>
+        <nav class="site-nav" aria-label="Secciones">
+          <a href="./index.html" aria-current="page">Explorador</a>
+          <a href="./informe.html">Informe</a>
+        </nav>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar tema">Tema: auto</button>
+      </div>
+    </header>
+
+    <div class="wrap hero">
+      <h1>¿Y si las 12:00 fueran, de verdad, mediodía?</h1>
+      <p>
+        La hora legal es una convención política. Este explorador compara, para cualquier lugar del mundo, el reloj
+        oficial con la hora que marca el Sol, y simula qué pasaría si elimináramos el cambio de hora o adoptáramos una
+        hora solar local.
+      </p>
+      <div class="live-clocks" id="live-clocks"></div>
+    </div>
+
+    <div class="controls" role="region" aria-label="Filtros">
+      <div class="wrap">
+        <label class="field">
+          <span>Fecha</span>
+          <div class="field-row">
+            <input type="date" id="date" />
+            <input type="range" id="doy" min="0" max="364" step="1" aria-label="Día del año" title="Desliza para recorrer el año" />
+          </div>
+        </label>
+        <label class="field">
+          <span>Escenario de hora</span>
+          <select id="scenario"></select>
+        </label>
+        <div class="field">
+          <span>Mediodía de referencia</span>
+          <label class="check"><input type="checkbox" id="use-eot" checked /> Incluir la ecuación del tiempo</label>
+        </div>
+        <div class="field">
+          <span>Horario social de referencia</span>
+          <div class="field-row">
+            <input type="time" id="wake" value="07:00" aria-label="Hora de levantarse" />
+            <span class="muted">a</span>
+            <input type="time" id="sleep" value="23:00" aria-label="Hora de acostarse" />
+            <span class="muted">· tarde desde</span>
+            <input type="time" id="evening" value="18:00" aria-label="Inicio de la tarde" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="block wrap" id="mapa">
+        <h2>¿A qué hora de reloj culmina el Sol?</h2>
+        <p class="lede" id="map-lede">
+          Diferencia entre el mediodía solar y las 12:00 de la hora legal. En rojo, el reloj va adelantado respecto al
+          Sol; en azul, atrasado. Las líneas finas son los meridianos centrales de los husos teóricos (cada 15°). Haz
+          clic en tierra para analizar ese lugar.
+        </p>
+        <div class="card">
+          <div class="map-wrap" id="map">
+            <div class="map-status" id="map-status">Calculando zonas horarias…</div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </section>
+
+      <section class="block wrap" id="lugar">
+        <div class="place-head">
+          <div>
+            <h2 id="place-name">—</h2>
+            <div class="muted" id="place-meta"></div>
+          </div>
+          <div class="search">
+            <input type="search" id="search" placeholder="Buscar ciudad (≥ 50 000 hab.)" autocomplete="off" aria-label="Buscar ciudad" role="combobox" aria-expanded="false" aria-controls="search-list" />
+            <ul id="search-list" role="listbox" hidden></ul>
+          </div>
+        </div>
+        <div class="examples" id="examples"></div>
+        <div class="tiles" id="place-tiles"></div>
+        <div class="card">
+          <h3 style="margin-top: 0">El año en hora de reloj · <span id="chart-scenario"></span></h3>
+          <div class="chart-legend">
+            <span><span class="sw sunrise"></span>Orto</span>
+            <span><span class="sw noon"></span>Mediodía solar</span>
+            <span><span class="sw sunset"></span>Ocaso</span>
+            <span><span class="sw day"></span>Luz diurna</span>
+            <span><span class="sw awake"></span>Horario de vigilia</span>
+            <span id="ref-legend"><span class="sw ref"></span>Mediodía con la hora actual</span>
+          </div>
+          <div class="chart-host" id="annual-chart"></div>
+        </div>
+        <h3>Comparación de escenarios en este lugar (año completo)</h3>
+        <div class="card table-scroll" id="place-table"></div>
+        <p class="note">
+          «Oscuridad en vigilia»: horas al año entre la hora de levantarse y la de acostarse con el Sol bajo el
+          horizonte. «Luz de tarde»: horas al año de Sol entre el inicio de la tarde y la hora de acostarse. Se usa el
+          orto y el ocaso geométricos con refracción estándar (−0,833°); no se considera el crepúsculo civil. En verde,
+          el mejor valor de cada columna. Haz clic en una fila para ver ese escenario.
+        </p>
+      </section>
+
+      <section class="block wrap" id="mundo">
+        <h2>La población urbana del mundo frente al Sol</h2>
+        <p class="lede">
+          <span id="n-cities">—</span> ciudades de 50 000 habitantes o más (GeoNames), que suman
+          <span id="pop-cities">—</span> de personas, ponderadas por población. Histograma para la fecha y el escenario elegidos; la tabla resume el año completo.
+        </p>
+        <div class="tiles" id="world-tiles"></div>
+        <div class="card">
+          <div class="chart-host" id="histogram"></div>
+        </div>
+        <h3>Escenarios a escala mundial (media por habitante y año)</h3>
+        <div class="card table-scroll" id="world-table"><span class="progress">Calculando…</span></div>
+        <p class="note">
+          Muestreo semanal (52 días por ciudad). Las métricas dependen del horario social de referencia elegido arriba,
+          que se aplica igual en todo el mundo: es una simplificación deliberada para aislar el efecto del reloj.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        Cálculos solares: algoritmos de la NOAA/Meeus. Zonas horarias: base de datos IANA del navegador y
+        <a href="https://github.com/darkskyapp/tz-lookup">tz-lookup</a>. Ciudades:
+        <a href="https://www.geonames.org">GeoNames</a> (CC BY 4.0). Cartografía:
+        <a href="https://www.naturalearthdata.com">Natural Earth</a> vía world-atlas. Detalles en el
+        <a href="./informe.html#metodologia">informe</a>.
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
