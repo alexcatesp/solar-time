@@ -153,42 +153,45 @@ function corunaFigure() {
   });
 }
 
-// ---------- §8: hora solar aparente con la actividad adelantada ----------
+// ---------- §8: propuesta (hora solar aparente con GPS) y alternativas ----------
 
 const shifted = (m: number) => ({ wake: DEFAULT_SCHEDULE.wake - m, sleep: DEFAULT_SCHEDULE.sleep - m, evening: DEFAULT_SCHEDULE.evening - m });
 
-/** Tabla de Madrid: hora legal actual frente a hora solar aparente con distintos adelantos del horario social. */
+/** Tabla de Madrid: hora legal actual, huso por longitud y hora solar aparente, con y sin adelanto de horarios. */
 function shiftTable() {
   const madrid = { lat: 40.4168, lon: -3.7038, tz: 'Europe/Madrid' };
+  const ms = meanSolarOffset(madrid.lon);
+  const reg = zoneRegime(madrid.tz, YEAR);
   const legal = annualSeries(madrid, SCENARIO_BY_ID.actual, YEAR);
+  const natural = annualSeries(madrid, SCENARIO_BY_ID.natural, YEAR);
   const app = annualSeries(madrid, SCENARIO_BY_ID.apparent, YEAR);
-  // Adelanto medio actual del reloj legal sobre el Sol en Madrid, redondeado a 5 min.
-  const lead = legal.reduce((a, r, i) => a + (r.offset - app[i].offset), 0) / legal.length;
-  const leadR = Math.round(lead / 5) * 5;
+  // Hora solar (media) a la que suena un despertador puesto a las 07:00 de reloj.
+  const wakeSolar = (clockOffset: number, m = 0) => clock(DEFAULT_SCHEDULE.wake - m - (clockOffset - ms));
   const span = (m: number) => `${clock(DEFAULT_SCHEDULE.wake - m)}–${clock(DEFAULT_SCHEDULE.sleep - m)}`;
   const cases = [
-    { name: 'Hora legal actual', sched: span(0), m: summarize(legal, DEFAULT_SCHEDULE) },
-    { name: 'Solar aparente, mismo horario', sched: span(0), m: summarize(app, DEFAULT_SCHEDULE) },
-    { name: 'Solar aparente, actividad adelantada 1 h', sched: span(60), m: summarize(app, shifted(60)) },
-    { name: 'Solar aparente, actividad adelantada 1 h 30 min', sched: span(90), m: summarize(app, shifted(90)) },
-    { name: `Solar aparente, adelantada ${duration(leadR)} (adelanto medio actual)`, sched: span(leadR), m: summarize(app, shifted(leadR)) },
+    { name: 'Hora legal actual', sched: span(0), wake: `${wakeSolar(reg.summer)} (verano) · ${wakeSolar(reg.standard)} (invierno)`, m: summarize(legal, DEFAULT_SCHEDULE) },
+    { name: 'Huso por longitud fijo (UTC+0): paso intermedio', sched: span(0), wake: wakeSolar(natural[0].offset), m: summarize(natural, DEFAULT_SCHEDULE) },
+    { name: '<strong>Propuesta: hora solar aparente con GPS</strong>', sched: span(0), wake: clock(DEFAULT_SCHEDULE.wake), m: summarize(app, DEFAULT_SCHEDULE) },
+    { name: 'Alternativa: hora solar con la actividad adelantada 1 h', sched: span(60), wake: clock(DEFAULT_SCHEDULE.wake - 60), m: summarize(app, shifted(60)) },
   ];
   const rows = cases.map(
-    (c) => `<tr><td>${c.name}</td><td>${c.sched}</td><td>${fmtInt(c.m.darkWakingHours)}</td><td>${fmtInt(c.m.lightSleepingHours)}</td><td>${fmtInt(c.m.eveningLightHours)}</td><td>${fmtInt(c.m.lateSunriseDays)}</td><td>${c.m.clockChanges}</td></tr>`,
+    (c) => `<tr><td>${c.name}</td><td>${c.sched}</td><td>${c.wake}</td><td>${fmtInt(c.m.darkWakingHours)}</td><td>${fmtInt(c.m.lightSleepingHours)}</td><td>${fmtInt(c.m.eveningLightHours)}</td><td>${fmtInt(c.m.lateSunriseDays)}</td><td>${c.m.clockChanges}</td></tr>`,
   );
-  document.getElementById('tab-shift')!.innerHTML = `<table class="data"><thead><tr><th>Escenario</th><th>Vigilia (hora del reloj)</th><th>Oscuridad en vigilia (h/año)</th><th>Luz durante el sueño (h/año)</th><th>Luz de tarde (h/año)</th><th>Días con orto tras levantarse</th><th>Cambios de hora</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
-  const [act, app0, app60, , appLead] = cases.map((c) => c.m);
-  setK('mad-lead', duration(lead));
+  document.getElementById('tab-shift')!.innerHTML = `<table class="data"><thead><tr><th>Escenario</th><th>Vigilia (hora del reloj)</th><th>Hora solar al levantarse</th><th>Oscuridad en vigilia (h/año)</th><th>Luz durante el sueño (h/año)</th><th>Luz de tarde (h/año)</th><th>Días con orto tras levantarse</th><th>Cambios de hora</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  const [act, nat, app0, app60] = cases.map((c) => c.m);
+  setK('mad-wake-summer', wakeSolar(reg.summer));
+  setK('mad-wake-winter', wakeSolar(reg.standard));
+  setK('mad-wake-natural', wakeSolar(natural[0].offset));
   setK('mad-dark-actual', fmtInt(act.darkWakingHours));
   setK('mad-dark-app0', fmtInt(app0.darkWakingHours));
-  setK('mad-dark-app60', fmtInt(app60.darkWakingHours));
+  setK('mad-dark-natural', fmtInt(nat.darkWakingHours));
   setK('mad-eve-actual', fmtInt(act.eveningLightHours));
   setK('mad-eve-app0', fmtInt(app0.eveningLightHours));
   setK('mad-eve-app60', fmtInt(app60.eveningLightHours));
+  setK('mad-sleep-actual', fmtInt(act.lightSleepingHours));
+  setK('mad-sleep-app0', fmtInt(app0.lightSleepingHours));
   setK('mad-late-actual', fmtInt(act.lateSunriseDays));
-  setK('mad-late-app60', fmtInt(app60.lateSunriseDays));
-  setK('mad-dark-applead', fmtInt(appLead.darkWakingHours));
-  setK('mad-late-applead', fmtInt(appLead.lateSunriseDays));
+  setK('mad-late-app0', fmtInt(app0.lateSunriseDays));
 }
 
 // ---------- §7: modelo mundial ----------
@@ -234,15 +237,13 @@ async function world() {
     return `<tr><td>${s.name}</td><td>${duration(r.meanAbsShift)}</td><td>${fmtInt(r.lateSunriseDays)}</td><td>${fmtInt(r.darkWakingHours)}</td><td>${fmtInt(r.lightSleepingHours)}</td><td>${fmtInt(r.eveningLightHours)}</td><td>${fmtPct(r.shareWithChanges)}</td></tr>`;
   });
   document.getElementById('tab-world')!.innerHTML = `<table class="data"><thead><tr><th>Escenario</th><th>Desfase medio |reloj − Sol|</th><th>Días con orto tras levantarse</th><th>Oscuridad en vigilia (h)</th><th>Luz durante el sueño (h)</th><th>Luz de tarde (h)</th><th>Población con cambios de hora</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
-  // §8: el mundo con hora solar aparente y la actividad adelantada 1 h.
-  const res60 = await worldScenarioMetrics(cities, YEAR, shifted(60), 7);
-  const app60 = res60.find((r) => r.id === 'apparent')!;
+  // §8: la propuesta en el mundo, con el horario de referencia.
   setK('w-dark-actual', fmtInt(by.actual.darkWakingHours));
-  setK('w-dark-app60', fmtInt(app60.darkWakingHours));
-  setK('w-sleep-actual', fmtInt(by.actual.lightSleepingHours));
-  setK('w-sleep-app60', fmtInt(app60.lightSleepingHours));
+  setK('w-dark-app0', fmtInt(by.apparent.darkWakingHours));
   setK('w-eve-actual', fmtInt(by.actual.eveningLightHours));
-  setK('w-eve-app60', fmtInt(app60.eveningLightHours));
+  setK('w-eve-app0', fmtInt(by.apparent.eveningLightHours));
+  setK('w-late-actual', fmtInt(by.actual.lateSunriseDays));
+  setK('w-late-app0', fmtInt(by.apparent.lateSunriseDays));
   return drawHist;
 }
 

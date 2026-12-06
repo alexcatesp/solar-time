@@ -16,7 +16,7 @@ Esta es la base documental del proyecto. Cada documento recoge la evidencia de u
 2. **Cronobiología.** El reloj humano se sincroniza con la luz solar, sobre todo la matinal, y no con el reloj civil. Separar la hora social de la solar produce jet lag social y menos sueño. El cambio estacional tiene costes agudos medibles. Las sociedades científicas del sueño y de los ritmos biológicos recomiendan la hora estándar permanente.
 3. **Historia.** Los husos horarios nacieron para resolver un problema de cálculo y coordinación del siglo XIX (ferrocarril, telégrafo). Su desplazamiento posterior respecto a la longitud, como el de España en 1940 o el de China en 1949, fue una decisión política.
 4. **Tecnología.** Hoy cualquier dispositivo conoce su posición (~5 m) y la hora UTC (ns por GNSS, ms por NTP). Puede calcular la hora solar local con error menor de un segundo y convertir automáticamente entre lugares. La objeción técnica a la hora solar ha desaparecido. Queda la social: la convención compartida.
-5. **Propuesta.** Hora solar aparente local como hora civil, calculada por cada dispositivo. Las citas se fijan en la hora del lugar de encuentro y los horarios sociales se adelantan al menos una hora.
+5. **Propuesta.** Hora solar aparente local como hora civil, calculada por cada dispositivo. Las citas se fijan en la hora del lugar de encuentro y los horarios conservan sus números, como recomienda la cronobiología.
 
 ## Requisitos que se derivan para la web
 

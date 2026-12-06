@@ -49,14 +49,15 @@
           resultados económicos. El modelo muestra además que, con horarios sociales anclados al reloj, un reloj
           adelantado maximiza la luz de tarde a costa de mañanas oscuras: el debate no es astronómico sino de
           horarios.</p>
-        <p><strong>Propuesta.</strong> Defendemos adoptar como hora civil la <strong>hora solar aparente local</strong>,
-          calculada por cada dispositivo a partir de UTC (GPS o NTP) y de su posición: las 12:00 son, en cada lugar y
-          cada día, el paso del Sol por el meridiano. Para el usuario es transparente, porque el dispositivo hace el
-          cálculo y las conversiones. Las citas se fijan en la hora del lugar donde ocurren. Desaparecen los cambios de
-          hora y los husos políticos. La condición es <strong>adelantar la actividad social al menos una hora</strong>:
-          sin ese ajuste, el reloj solar retrasaría la vida respecto al Sol y perderíamos luz de tarde. Con él, en
-          Madrid la luz de tarde pasa de <span class="live" data-k="mad-eve-app0">—</span> a
-          <span class="live" data-k="mad-eve-app60">—</span> h al año (§8).</p>
+        <p><strong>Propuesta.</strong> Siguiendo a la cronobiología, que pide relojes alineados con el Sol y sin
+          cambio estacional, defendemos adoptar como hora civil la <strong>hora solar aparente local</strong>, calculada
+          por cada dispositivo a partir de UTC (GPS o NTP) y de su longitud: las 12:00 son, en cada lugar y cada día, el
+          paso del Sol por el meridiano. Para el usuario es transparente, porque el dispositivo hace el cálculo y las
+          conversiones. Las citas se fijan en la hora del lugar donde ocurren, y los horarios conservan sus números
+          (entrar a las 08:00 sigue siendo entrar a las 08:00). Desaparecen los cambios de hora y los husos políticos. El
+          precio es explícito: en Madrid la luz de tarde baja de <span class="live" data-k="mad-eve-actual">—</span> a
+          <span class="live" data-k="mad-eve-app0">—</span> h al año, a cambio de mañanas con luz y de levantarse a las
+          07:00 solares en vez de a las <span class="live" data-k="mad-wake-summer">—</span> del verano actual (§8).</p>
       </div>
 
       <h2>Contenido</h2>
@@ -257,7 +258,8 @@ hora del reloj del mediodía solar = t_mediodía + desfase legal de la zona</div
           una hora equivale exactamente a adelantar una hora todos los horarios. Una sociedad con hora solar que
           quisiera la luz de tarde de la hora de verano solo tendría que empezar su jornada una hora antes, como hacen
           muchas actividades en verano. La diferencia es que el ajuste sería explícito, sectorial y reversible, sin
-          tocar el estándar de medida. La §8 cuantifica ese ajuste para la propuesta de este informe.</li>
+          tocar el estándar de medida. La propuesta de este informe (§8) no lo hace: sigue el criterio cronobiológico y
+          prefiere la luz de la mañana.</li>
       </ul>
       <figure>
         <div class="chart-host" id="fig-hist"></div>
@@ -306,53 +308,54 @@ hora del reloj del mediodía solar = t_mediodía + desfase legal de la zona</div
 
       <h3>8.3 Qué resuelve</h3>
       <ul>
-        <li><strong>Sin cambios de hora</strong> y sin decisiones políticas sobre el huso: la hora deja de ser una
-          convención territorial y pasa a ser un dato físico del lugar.</li>
+        <li><strong>Sin cambios de hora</strong>, como piden la SRBR (Roenneberg et al., 2019a) y la AASM (Rishi et al.,
+          2020), y sin decisiones políticas sobre el huso: la hora deja de ser una convención territorial y pasa a ser
+          un dato físico del lugar.</li>
         <li><strong>Equidad geográfica</strong>: las 08:00 significan la misma posición del Sol en A Coruña que en
           Barcelona. Hoy A Coruña vive con el reloj <span class="live" data-k="dev-coruna">—</span> por delante de su
           hora solar media en invierno, y Madrid <span class="live" data-k="dev-madrid">—</span>.</li>
-        <li><strong>Alineamiento cronobiológico por construcción</strong>: el reloj social coincide con el solar, más
-          allá del margen de 30 minutos que proponen Roenneberg, Winnebeck y Klerman (2019).</li>
+        <li><strong>Alineamiento cronobiológico</strong>: el reloj coincide con el Sol por construcción, dentro del
+          margen de 30 minutos que proponen Roenneberg, Winnebeck y Klerman (2019b). Como los horarios conservan sus
+          números, la vida social también se acerca al Sol.</li>
         <li><strong>Más sencillez técnica</strong>: la hora civil es una función de la posición y del instante, sin la
           base de datos de reglas legales (IANA) que hoy hay que actualizar en miles de millones de dispositivos.</li>
       </ul>
 
-      <h3>8.4 La condición: adelantar la actividad social</h3>
-      <p>El reloj, por sí solo, no cambia la luz que recibimos. Lo que la cambia es <em>a qué altura del Sol</em>
-        hacemos las cosas. En Madrid, la hora legal va de media <span class="live" data-k="mad-lead">—</span> por
-        delante del Sol. Si se adopta la hora solar y se mantienen los mismos números (levantarse a las 07:00, acostarse
-        a las 23:00), toda la actividad se retrasa esa cantidad respecto al Sol. La oscuridad durante la vigilia sube de
-        <span class="live" data-k="mad-dark-actual">—</span> a <span class="live" data-k="mad-dark-app0">—</span> h al
-        año, y la luz de tarde cae de <span class="live" data-k="mad-eve-actual">—</span> a
-        <span class="live" data-k="mad-eve-app0">—</span> h.</p>
-      <p>Por eso la propuesta exige <strong>adelantar los horarios sociales al menos una hora</strong> en la hora del
-        nuevo reloj: abrir comercios, oficinas y colegios antes, y comer, cenar y emitir el horario de máxima audiencia
-        antes. Es el cambio que más trastoca la vida cotidiana y el que necesita un acuerdo social, normativo y
-        sectorial. Con una hora de adelanto, la oscuridad en vigilia baja a
-        <span class="live" data-k="mad-dark-app60">—</span> h y la luz de tarde sube a
-        <span class="live" data-k="mad-eve-app60">—</span> h. Los días en que uno se levanta antes del amanecer pasan de
-        <span class="live" data-k="mad-late-actual">—</span> a <span class="live" data-k="mad-late-app60">—</span>: se
-        conserva más luz matinal que hoy, que es la que más sincroniza el reloj biológico.</p>
+      <h3>8.4 Lo que se gana y lo que se pierde</h3>
+      <p>El reloj, por sí solo, no cambia la luz: la cambia la altura del Sol a la que hacemos las cosas. Con los horarios
+        de siempre, quien hoy pone el despertador a las 07:00 en Madrid se levanta a las
+        <span class="live" data-k="mad-wake-summer">—</span> solares en verano y a las
+        <span class="live" data-k="mad-wake-winter">—</span> en invierno. Con la propuesta se levantaría a las 07:00
+        solares todo el año. Es lo que recomienda la cronobiología: la mayoría de las personas tiene un reloj interno
+        más tardío que los horarios sociales, y la luz de la mañana es la que mejor lo sincroniza (§2 de los
+        fundamentos).</p>
+      <p>El coste es la luz de tarde. En Madrid baja de <span class="live" data-k="mad-eve-actual">—</span> a
+        <span class="live" data-k="mad-eve-app0">—</span> h al año, y la oscuridad durante la vigilia sube de
+        <span class="live" data-k="mad-dark-actual">—</span> a <span class="live" data-k="mad-dark-app0">—</span> h,
+        sobre todo por las tardes. En verano amanece antes de levantarse (la luz durante el sueño pasa de
+        <span class="live" data-k="mad-sleep-actual">—</span> a <span class="live" data-k="mad-sleep-app0">—</span> h),
+        algo que persianas y cortinas resuelven. A cambio, los días en que uno se levanta antes del amanecer bajan de
+        <span class="live" data-k="mad-late-actual">—</span> a <span class="live" data-k="mad-late-app0">—</span>. La
+        cronobiología acepta ese intercambio: tardes más oscuras ayudan a dormirse antes.</p>
       <div class="table-scroll" id="tab-shift"></div>
-      <p class="note">Tabla 3. Madrid, año completo. Escenarios con hora solar aparente y distintos adelantos del
-        horario social, frente a la hora legal actual con el horario de 07:00 a 23:00. La última fila adelanta la
-        actividad lo mismo que hoy adelanta el reloj de media. Reproduce casi la luz actual
-        (<span class="live" data-k="mad-dark-applead">—</span> h de oscuridad en vigilia), pero sin cambios de hora y con
-        el mismo horario todo el año. Cálculo propio.</p>
-      <p>A escala mundial, con la actividad adelantada una hora, la hora solar aparente da
-        <span class="live" data-k="w-dark-app60">—</span> h de oscuridad en vigilia por habitante y año, frente a
-        <span class="live" data-k="w-dark-actual">—</span> h con la hora legal actual. La luz durante el sueño baja de
-        <span class="live" data-k="w-sleep-actual">—</span> a <span class="live" data-k="w-sleep-app60">—</span> h, y la
-        luz de tarde sube de <span class="live" data-k="w-eve-actual">—</span> a
-        <span class="live" data-k="w-eve-app60">—</span> h. El adelanto conveniente depende de cada lugar: es mayor
-        donde hoy el reloj va muy por delante del Sol, como en España. Las estaciones pueden atenderse con horarios de
-        actividad de verano e invierno (jornada intensiva, horarios de comercios), sin tocar el reloj.</p>
+      <p class="note">Tabla 3. Madrid, año completo. «Hora solar al levantarse»: hora solar media a la que suena un
+        despertador puesto a las 07:00 del reloj. La última fila muestra la alternativa de adelantar la actividad una
+        hora para recuperar luz de tarde (<span class="live" data-k="mad-eve-app60">—</span> h), a costa de levantarse
+        a las 06:00 solares; equivale a fijar el mediodía solar a las 13:00 y se aparta del criterio cronobiológico.
+        Cálculo propio.</p>
+      <p>A escala mundial, con el horario de referencia, la hora solar aparente da
+        <span class="live" data-k="w-dark-app0">—</span> h de oscuridad en vigilia por habitante y año, frente a
+        <span class="live" data-k="w-dark-actual">—</span> h con la hora legal actual, y
+        <span class="live" data-k="w-eve-app0">—</span> h de luz de tarde frente a
+        <span class="live" data-k="w-eve-actual">—</span>. Los días con orto tras levantarse bajan de
+        <span class="live" data-k="w-late-actual">—</span> a <span class="live" data-k="w-late-app0">—</span>. Quien
+        quiera más luz de tarde en una actividad concreta puede adelantar su horario (jornada intensiva, horarios de
+        verano), sin tocar el reloj de todos.</p>
 
       <h3>8.5 Costes y riesgos</h3>
       <ul>
-        <li><strong>Transición de horarios.</strong> Es el coste principal. Requiere coordinar a la vez
-          administraciones, educación, comercio, medios y transporte, porque los adelantos parciales crean desajustes
-          entre sectores.</li>
+        <li><strong>Menos luz de tarde.</strong> Es el coste visible para la mayoría y el que hizo populares los relojes
+          adelantados (§7.1). Debe comunicarse con las cifras de la tabla 3, no ocultarse.</li>
         <li><strong>Comunicación entre lugares.</strong> Entre Madrid y Barcelona hay 23 minutos de hora solar. Las
           conversaciones tendrán que explicitar el lugar («a las 10 de Barcelona») o confiar en la conversión
           automática.</li>
@@ -368,12 +371,15 @@ hora del reloj del mediodía solar = t_mediodía + desfase legal de la zona</div
           que calcularla, como hace el explorador de este proyecto.</li>
       </ul>
 
-      <h3>8.6 Alternativas y transición</h3>
-      <p>Si se quiere avanzar por etapas, el primer paso compatible con el sistema actual es una <strong>hora fija todo
-        el año del huso que corresponde por longitud</strong>: UTC+0 en la península y Baleares, UTC−1 en Canarias. Ese
-        paso suprime los cambios de hora y acerca el reloj al Sol a unos 15 minutos de media. Así se puede empezar a
-        adelantar los horarios sociales antes de pasar a la hora solar continua. Mantener la hora estándar del huso
-        actual eliminaría los cambios, pero conservaría el desfase estructural.</p>
+      <h3>8.6 Transición</h3>
+      <ol>
+        <li><strong>Hora fija todo el año del huso que corresponde por longitud</strong>: UTC+0 en la península y
+          Baleares, UTC−1 en Canarias. Es la recomendación cronobiológica dentro del sistema actual de husos y ya
+          supone levantarse a las <span class="live" data-k="mad-wake-natural">—</span> solares en Madrid (tabla 3,
+          <span class="live" data-k="mad-dark-natural">—</span> h de oscuridad en vigilia).</li>
+        <li><strong>Hora solar aparente con GPS</strong> en los dispositivos, primero como información (reloj dual, como
+          en el explorador) y después como hora civil. En Madrid, del paso 1 al 2 el reloj se mueve menos de media hora. En el oeste de Galicia, hasta unos 50 minutos en algunas épocas del año.</li>
+      </ol>
 
       <h2 id="metodologia">9. Metodología y limitaciones</h2>
       <ul>
@@ -390,8 +396,7 @@ hora del reloj del mediodía solar = t_mediodía + desfase legal de la zona</div
           (PPLX) y los lugares históricos o abandonados. La definición de «población» varía entre países (municipio o
           aglomeración). No incluye la población rural, que suele seguir más el ciclo solar.</li>
         <li><strong>Horario social.</strong> Igual en todo el mundo (07:00–23:00). Es una simplificación deliberada para
-          aislar el efecto del reloj. En la §8 el mismo horario se desplaza 1 h, 1 h 30 min y el adelanto medio actual
-          del reloj. En la realidad, los horarios se adaptan en parte a la hora solar, como ocurre en
+          aislar el efecto del reloj. En la §8 se muestra además el efecto de adelantarlo 1 h. En la realidad, los horarios se adaptan en parte a la hora solar, como ocurre en
           España con comidas y cenas tardías.</li>
         <li><strong>Luz.</strong> Orto y ocaso geométricos con refracción estándar. No modelamos el crepúsculo, la
           nubosidad ni el relieve.</li>
@@ -403,18 +408,16 @@ hora del reloj del mediodía solar = t_mediodía + desfase legal de la zona</div
           civiles hasta finales del siglo XIX y se siguen usando en astronomía y navegación.</li>
         <li><strong>P2.</strong> Sí. Es un continuo: 4 min por grado de longitud. Cualquier uso civil exige discretizarla,
           lo que reintroduce fronteras horarias.</li>
-        <li><strong>P3.</strong> Es una ventaja si se calcula automáticamente y se acompaña de un adelanto de la
-          actividad social. Con GPS y NTP, el coste de coordinación que justificó los husos en el siglo XIX desaparece:
-          el dispositivo calcula la hora y la convierte, y las citas se fijan en la hora del lugar. Los beneficios
-          (ningún cambio de hora, equidad geográfica, luz matinal, alineamiento con el reloj biológico) solo se
-          obtienen si los horarios se adelantan al menos una hora. Sin ese ajuste, la hora solar reduce la luz de
-          tarde.</li>
+        <li><strong>P3.</strong> Sí, si se calcula automáticamente. Con GPS y NTP desaparece el coste de coordinación que
+          justificó los husos en el siglo XIX: el dispositivo calcula la hora y la convierte, y las citas se fijan en la
+          hora del lugar. Los beneficios (ningún cambio de hora, equidad geográfica, luz matinal, alineamiento con el
+          reloj biológico) tienen un precio: menos luz de tarde con los horarios de siempre.</li>
         <li><strong>P4.</strong> El ahorro energético del cambio estacional es pequeño o nulo y sus costes de salud y
           seguridad son medibles. Una economía que hoy lo justifica perdería poco al suprimirlo, y puede obtener la luz
           de tarde estival moviendo los horarios en vez del reloj.</li>
-        <li><strong>P5.</strong> Proponemos la hora solar aparente local calculada con GPS como hora civil, con los
-          horarios sociales adelantados al menos una hora y ajustes de temporada en los horarios, no en el reloj. Como
-          paso intermedio, sirve una hora fija todo el año del huso que corresponde por longitud (UTC+0 en la
+        <li><strong>P5.</strong> Proponemos lo que recomienda la cronobiología, llevado al límite que permite el GPS:
+          la hora solar aparente local como hora civil, con el mediodía a las 12:00 y los horarios sin adelantar. El
+          paso intermedio es una hora fija todo el año del huso que corresponde por longitud (UTC+0 en la
           península).</li>
       </ol>
 
@@ -432,7 +435,10 @@ hora del reloj del mediodía solar = t_mediodía + desfase legal de la zona</div
         <li>NOAA Global Monitoring Laboratory. <em>NOAA Solar Calculator</em>. <a href="https://gml.noaa.gov/grad/solcalc/">gml.noaa.gov/grad/solcalc</a></li>
         <li>Orden de 7 de marzo de 1940 sobre adelanto de la hora legal. <em>Boletín Oficial del Estado</em>, 68, 8 de marzo de 1940. <a href="https://www.boe.es/gazeta/dias/1940/03/08/pdfs/BOE-1940-68.pdf">boe.es</a></li>
         <li>Planesas, P. (2013). La hora oficial en España y sus cambios. <em>Anuario del Observatorio Astronómico de Madrid</em>. Instituto Geográfico Nacional. <a href="https://astronomia.ign.es/rknowsys-theme/images/webAstro/paginas/documentos/Anuario/lahoraoficialenespana.pdf">astronomia.ign.es</a></li>
+        <li>Rishi, M. A. et al. (2020). Daylight saving time: an American Academy of Sleep Medicine position statement. <em>Journal of Clinical Sleep Medicine</em>, 16(10), 1781–1784.</li>
         <li>Roenneberg, T., Kumar, C. J. y Merrow, M. (2007). The human circadian clock entrains to sun time. <em>Current Biology</em>, 17(2), R44–R45.</li>
+        <li>Roenneberg, T. et al. (2019a). Why should we abolish daylight saving time? <em>Journal of Biological Rhythms</em>, 34(3), 227–230.</li>
+        <li>Roenneberg, T., Winnebeck, E. C. y Klerman, E. B. (2019b). Daylight saving time and artificial time zones – a battle between biological and social times. <em>Frontiers in Physiology</em>, 10, 944.</li>
         <li>Sandhu, A., Seth, M. y Gurm, H. S. (2014). Daylight savings time and myocardial infarction. <em>Open Heart</em>, 1(1), e000019.</li>
         <li>elDiario.es (20 de octubre de 2025). El Gobierno propone a la Unión Europea acabar con el cambio de hora a partir de 2026. <a href="https://www.eldiario.es/politica/espana-propone-union-europea-acabar-cambio-hora-estacional_1_12697060.html">eldiario.es</a></li>
       </ol>
