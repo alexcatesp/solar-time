@@ -32,6 +32,10 @@ Vite 8 + TypeScript 5.9, sin framework. d3 modular (`d3-geo`, `d3-scale`, `d3-sh
 - **Signo menos tipográfico** (−) en las cifras mostradas (`fmt1`, `signedDuration`, `signedHms`).
 - **Codificación**: los archivos van en UTF-8. En Windows, Python escribe por defecto en cp1252; usar siempre `encoding='utf-8'`.
 
+## Despliegue
+
+Repositorio público `alexcatesp/solar-time`. GitHub Actions (`.github/workflows/deploy.yml`) prueba, compila y publica en Pages en cada `push` a `main`: <https://alexcatesp.github.io/solar-time/>. `base: './'` en Vite permite servir la web desde esa subruta.
+
 ## Comandos
 
 `npm run dev` · `npm test` · `npm run build` · `npm run data:cities`

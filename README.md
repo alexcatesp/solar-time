@@ -1,5 +1,7 @@
 # Hora solar
 
+Web publicada: <https://alexcatesp.github.io/solar-time/>
+
 Explorador interactivo e informe técnico sobre la **hora solar frente a la hora legal**. ¿Qué pasaría si las 12:00 fueran el instante en que el Sol cruza el meridiano local? ¿Qué aporta realmente el cambio de hora estacional?
 
 ## Qué incluye
@@ -32,6 +34,8 @@ npm run dev        # servidor de desarrollo (Vite)
 npm test           # pruebas (Vitest)
 npm run build      # comprobación de tipos y compilación a dist/
 ```
+
+Cada `push` a `main` ejecuta las pruebas, compila y publica `dist/` en GitHub Pages (`.github/workflows/deploy.yml`).
 
 Para regenerar el conjunto de ciudades, descarga `cities15000.zip` de GeoNames en `data-raw/geonames/`, descomprímelo y ejecuta `npm run data:cities`. El umbral de población se cambia con `MIN_POP`.
 
