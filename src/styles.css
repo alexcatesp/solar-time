@@ -188,7 +188,10 @@ svg.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-li
 svg.chart .line.sunrise { stroke: var(--sunrise); }
 svg.chart .line.sunset { stroke: var(--sunset); }
 svg.chart .line.noon { stroke: var(--noon); }
-svg.chart .line.ref-noon { stroke: var(--ref); stroke-width: 1.5; opacity: 0.7; }
+svg.chart .line.ref { stroke-width: 1.5; stroke-dasharray: 5 4; opacity: 0.9; }
+svg.chart .ref-label { font-weight: 500; fill: var(--text-secondary); }
+.tip-ref { border-top: 1px solid var(--grid); margin-top: 4px; padding-top: 4px; }
+.sw.ref-dash { width: 18px; height: 0; border-top: 2px dashed var(--text-secondary); background: none; border-radius: 0; }
 svg.chart .baseline-noon { stroke: var(--axis); stroke-width: 1; }
 svg.chart .direct { font-size: 11px; font-weight: 600; fill: var(--text-primary); paint-order: stroke; stroke: var(--surface-1); stroke-width: 3px; }
 svg.chart .crosshair { stroke: var(--axis); stroke-width: 1; }

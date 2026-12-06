@@ -15,7 +15,7 @@ function svgEl<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<strin
 
 export interface AnnualChartData {
   rows: DayRow[];
-  /** Serie de referencia (hora legal actual) para comparar el mediodía. */
+  /** Serie de referencia (hora legal actual): orto, mediodía y ocaso en línea discontinua. */
   reference?: DayRow[];
   schedule: Schedule;
   scenarioLabel: string;
@@ -75,10 +75,11 @@ export function renderAnnualChart(host: HTMLElement, data: AnnualChartData): voi
       .x((d) => x(d.dayMs))
       .y((d) => clampY(acc(d)));
 
-  if (data.reference) {
-    svg.appendChild(
-      svgEl('path', { d: lineOf((d) => d.noon, () => true)(data.reference) ?? '', class: 'line ref-noon' }),
-    );
+  const ref = data.reference;
+  if (ref) {
+    svg.appendChild(svgEl('path', { d: lineOf((d) => d.sunrise)(ref) ?? '', class: 'line ref sunrise' }));
+    svg.appendChild(svgEl('path', { d: lineOf((d) => d.sunset)(ref) ?? '', class: 'line ref sunset' }));
+    svg.appendChild(svgEl('path', { d: lineOf((d) => d.noon, () => true)(ref) ?? '', class: 'line ref noon' }));
   }
   svg.appendChild(svgEl('path', { d: lineOf((d) => d.sunrise)(rows) ?? '', class: 'line sunrise' }));
   svg.appendChild(svgEl('path', { d: lineOf((d) => d.sunset)(rows) ?? '', class: 'line sunset' }));
@@ -112,6 +113,21 @@ export function renderAnnualChart(host: HTMLElement, data: AnnualChartData): voi
     label(last.sunrise, 'Orto', 'sunrise');
   }
   label(last.noon, 'Mediodía solar', 'noon');
+  // Etiquetas de la hora legal en el extremo izquierdo, para no chocar con las del escenario.
+  if (ref) {
+    const first = ref[Math.floor(ref.length * 0.03)];
+    const lab = (v: number, text: string) => {
+      if (!Number.isFinite(v)) return;
+      const t = svgEl('text', { x: m.left + 4, y: clampY(v) - 6, class: 'direct ref-label' });
+      t.textContent = text;
+      svg.appendChild(t);
+    };
+    if (first.polar === null) {
+      lab(first.sunrise, 'Orto legal');
+      lab(first.sunset, 'Ocaso legal');
+    }
+    lab(first.noon, 'Mediodía legal');
+  }
 
   // Cruceta + tooltip.
   const cross = svgEl('line', { y1: m.top, y2: height - m.bottom, class: 'crosshair', visibility: 'hidden' });
@@ -150,12 +166,18 @@ export function renderAnnualChart(host: HTMLElement, data: AnnualChartData): voi
       }
     });
     const polarTxt = d.polar === 'day' ? 'Día polar (el Sol no se pone)' : d.polar === 'night' ? 'Noche polar (el Sol no sale)' : '';
+    const r0 = ref?.[i];
+    const refTxt = r0
+      ? `<div class="tip-ref"><div class="muted">Hora legal actual (${formatOffset(r0.offset)})</div>
+        ${polarTxt ? '' : `<div>Orto <b>${clock(r0.sunrise)}</b> · ocaso <b>${clock(r0.sunset)}</b></div>`}
+        <div>Mediodía <b>${clock(r0.noon)}</b> · diferencia ${signedDuration(r0.offset - d.offset)}</div></div>`
+      : '';
     tip.innerHTML = `
       <strong>${fmtDate(d.dayMs)}</strong>
       ${polarTxt ? `<div>${polarTxt}</div>` : `<div><span class="sw sunrise"></span>Orto <b>${clock(d.sunrise)}</b></div>`}
       <div><span class="sw noon"></span>Mediodía solar <b>${clock(d.noon)}</b> <span class="muted">(${signedDuration(d.noon - 720)})</span></div>
       ${polarTxt ? '' : `<div><span class="sw sunset"></span>Ocaso <b>${clock(d.sunset)}</b></div>`}
-      <div class="muted">Reloj: ${formatOffset(d.offset)}</div>`;
+      <div class="muted">${data.scenarioLabel}: ${formatOffset(d.offset)}</div>${refTxt}`;
     tip.hidden = false;
     const tw = tip.offsetWidth;
     tip.style.left = `${xx + 12 + tw > width ? xx - tw - 12 : xx + 12}px`;

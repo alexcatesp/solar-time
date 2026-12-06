@@ -9,7 +9,7 @@ Explorador interactivo e informe técnico sobre la **hora solar frente a la hora
 - **Explorador** (`index.html`)
   - Globo terráqueo (proyección ortográfica, giro y zoom con ratón, táctil o teclado) con el desfase entre el mediodía solar y las 12:00 de reloj, la noche y los crepúsculos, el meridiano de las 12:00 solares y la hora solar media de cada meridiano.
   - Puntos A y B: para cada uno, hora legal, hora solar media y aparente y adelanto del reloj sobre el Sol en el instante elegido (en vivo o fijado con el control «Instante»); entre ambos, diferencia de hora solar (4 min por grado), diferencia de hora legal, desajuste entre las dos y distancia ortodrómica.
-  - Análisis de cualquier lugar: relojes en vivo (hora legal, solar media y solar aparente), gráfica anual de orto, mediodía y ocaso en hora de reloj, y tabla comparativa de escenarios.
+  - Análisis de cualquier lugar: relojes en vivo (hora legal, solar media y solar aparente), gráfica anual de orto, mediodía y ocaso en hora de reloj (con la hora legal actual superpuesta en discontinua al elegir otro escenario), y tabla comparativa de escenarios.
   - Análisis de la población urbana mundial (11 579 ciudades de 50 000 habitantes o más): histograma por desfase y métricas anuales por escenario.
   - Estado compartible en la URL (`#d=…&s=…&lat=…&lat2=…&t=…`) y tema claro u oscuro.
 - **Informe** (`informe.html`): fundamentos astronómicos, historia, ventajas e inconvenientes, evidencia económica y sanitaria sobre el cambio de hora, resultados del modelo, propuestas, metodología y referencias. Las cifras del informe se **calculan en vivo** con el mismo código que el explorador.
