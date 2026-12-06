@@ -13,7 +13,7 @@ Explorador interactivo e informe técnico sobre la **hora solar frente a la hora
   - Análisis de la población urbana mundial (11 579 ciudades de 50 000 habitantes o más): histograma por desfase y métricas anuales por escenario.
   - Estado compartible en la URL (`#d=…&s=…&lat=…&lat2=…&t=…`) y tema claro u oscuro.
 - **Informe** (`informe.html`): fundamentos astronómicos, historia, ventajas e inconvenientes, evidencia económica y sanitaria sobre el cambio de hora, resultados del modelo, la propuesta del proyecto (hora solar aparente local calculada con GPS, con el mediodía a las 12:00 y los horarios sin adelantar, como recomienda la cronobiología; tabla de Madrid con lo que se gana y se pierde), metodología y referencias. Las cifras del informe se **calculan en vivo** con el mismo código que el explorador.
-- **Fundamentos** (`fundamentos.html`): base documental con fuentes verificadas sobre astronomía, cronobiología, antecedentes históricos y tecnología (GPS, NTP, UTC). Se genera a partir de `docs/fundamentos/*.md` y de la bibliografía `docs/referencias.bib`, que es la fuente única de referencias.
+- **Fundamentos** (`fundamentos.html`): base documental con fuentes verificadas sobre astronomía, cronobiología (incluida la variación estacional del reloj biológico), antecedentes históricos, tecnología (GPS, NTP, UTC) y la propuesta del proyecto, con el boceto de un «reloj de momentos» (`public/bocetos/reloj-cronobiologico.svg`). Se genera a partir de `docs/fundamentos/*.md` y de la bibliografía `docs/referencias.bib`, que es la fuente única de referencias.
 
 ## Escenarios
 

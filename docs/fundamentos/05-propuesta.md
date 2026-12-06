@@ -67,6 +67,26 @@ Quien quiera más luz de tarde puede adelantar su propio horario (jornada intens
 1. **Hora fija todo el año del huso que corresponde por longitud**: UTC+0 en la península y Baleares, UTC−1 en Canarias. Es la recomendación cronobiológica dentro del sistema de husos. Suprime los cambios y, en Madrid, deja el desfase medio en unos 15 min.
 2. **Hora solar aparente con GPS** en los dispositivos, primero como información (reloj dual, como en el explorador del proyecto) y después como hora civil. En Madrid, del paso 1 al 2 el reloj se mueve menos de media hora. En el oeste de Galicia, hasta unos 50 minutos en algunas épocas del año (longitud y ecuación del tiempo sumadas).
 
+## 5.8 ¿Y anclar los horarios al orto?
+
+Una alternativa sería definir los horarios por el Sol y no por el reloj: «el colegio empieza 1 h después del orto». Es la lógica de las horas temporales (§3.1) y la de cualquier horario que siga la luz del día. Con el modelo del proyecto (cálculo propio, 2026), despertarse siempre con el orto y estar 16 h despierto reduce en Madrid la oscuridad durante la vigilia a 1385 h al año, frente a 1805 h con un horario fijo de 07:00 a 23:00 en hora solar. Es el mínimo posible para 16 h de vigilia. Además, el horario cambia cada día como mucho 1,3 min, sin saltos.
+
+El proyecto lo descarta como regla general por tres motivos:
+
+1. **El reloj biológico no se desplaza tanto** (§2.9). En Madrid el orto recorre unas 3 h a lo largo del año (de 04:28 a 07:21 en hora solar). El sueño sigue al amanecer solo en parte y no acompaña a los amaneceres tempranos del verano.
+2. **Depende mucho de la latitud.** En Oslo el despertar iría de las 02:35 a las 09:03. Por encima del círculo polar hay días sin orto, y en el ecuador la regla no cambia nada.
+3. **Complica la coordinación.** Los horarios cambiarían cada día y serían distintos entre lugares de distinta latitud. Ponerles límites resolvería los extremos, pero añadiría reglas que la propuesta quiere evitar.
+
+Un horario fijo en hora solar aparente ya ancla la vida al centro del día solar, que es el ancla del reloj biológico. Las estaciones se notan, como con luz natural, en que el invierno da más horas de noche.
+
+## 5.9 Un reloj de momentos
+
+La hora solar sirve para coordinarse. Para orientarse en el día, un reloj puede mostrar además los **momentos** que define el Sol en cada lugar: alba, aurora, orto, mediodía, ocaso, anochecer y noche cerrada. En lugar de «09:12», diría «mañana, 1 h 54 min tras el orto, quedan 7 h 30 min de luz». Tiene precedentes en las horas canónicas, el wadokei japonés y los tiempos de oración islámicos, que hoy calculan muchas aplicaciones a partir de la altura del Sol. El número sigue presente, en pequeño, porque es la referencia común para quedar.
+
+![Boceto de reloj de momentos para Madrid: esfera de 24 h en hora solar aparente con el estado del cielo, los momentos solares y la noche biológica aproximada; a la derecha, los solsticios de invierno y de verano.](./bocetos/reloj-cronobiologico.svg)
+
+La esfera tiene el mediodía arriba y la medianoche abajo. El anillo exterior muestra el estado del cielo según la altura del Sol (§1.4) y el interior, la noche biológica aproximada con luz natural (§2.9). Entre solsticios, el mediodía y la medianoche no se mueven: lo que cambia es la anchura de cada momento.
+
 ## Referencias
 
 - Giuntella, O. y Mazzonna, F. (2019). Sunset time and the economic effects of social jetlag: evidence from US time zone borders. *Journal of Health Economics*, 65, 210–226.
@@ -76,3 +96,5 @@ Quien quiera más luz de tarde puede adelantar su propio horario (jornada intens
 - Roenneberg, T., Winnebeck, E. C. y Klerman, E. B. (2019b). Daylight saving time and artificial time zones – a battle between biological and social times. *Frontiers in Physiology*, 10, 944.
 - U.S. Department of Defense (2020). *GPS Standard Positioning Service Performance Standard* (5.ª ed.).
 - Directiva 2000/84/CE del Parlamento Europeo y del Consejo, de 19 de enero de 2001, relativa a las disposiciones sobre la hora de verano.
+- Kantermann, T., Juda, M., Merrow, M. y Roenneberg, T. (2007). The human circadian clock's seasonal adjustment is disrupted by daylight saving time. *Current Biology*, 17(22), 1996–2000.
+- Stothard, E. R. et al. (2017). Circadian entrainment to the natural light-dark cycle across seasons and the weekend. *Current Biology*, 27(4), 508–513.

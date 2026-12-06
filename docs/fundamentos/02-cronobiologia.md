@@ -62,6 +62,15 @@ Estos estudios comparan a personas que viven a ambos lados de una frontera de hu
 4. **Matiz del modelo del proyecto.** Con horarios sociales fijos al reloj, un reloj adelantado maximiza las horas de luz durante la vigilia, porque la vigilia de 07:00 a 23:00 está centrada en las 15:00. Esa luz llega **por la tarde**, cuando retrasa el reloj biológico. La cronobiología valora sobre todo la **luz matinal**. La métrica del proyecto «días con amanecer después de levantarse» la recoge mejor que el total de horas de luz.
 5. **Requisito para la interfaz.** El globo muestra, para cada punto, la **diferencia entre la hora legal y la hora solar**. Es la magnitud que la literatura relaciona con el desajuste circadiano.
 
+## 2.9 Variación estacional: ¿sigue el reloj al amanecer?
+
+- **Con hora estándar, en parte.** En una muestra de unas 55 000 personas de Europa central (MCTQ), el punto medio del sueño en días libres sigue la progresión estacional del amanecer con la hora estándar. En la figura del artículo se desplaza alrededor de 1,5 h entre diciembre y marzo, algo menos que el amanecer (lectura de la figura). Con el horario de verano deja de seguirlo y se queda hacia las 03:30, con el despertar hacia las 07:40. Los autores consideran improbable que el sueño siga al amanecer durante todo el verano, sobre todo en latitudes altas, y sugieren un umbral a partir del cual el reloj no se adelanta más. En invierno se duerme unos 20 min más que en verano (Kantermann et al., 2007).
+- **Con luz natural, el ancla es el centro de la noche.** En acampadas a unos 40° N, solo con luz natural, la noche biológica (secreción de melatonina) duró 14,4 h en invierno y 10,0 h en verano. Su punto medio quedó cerca del centro de la oscuridad solar en las dos estaciones. En invierno se durmió 9,9 h, frente a 7,6 h en condiciones modernas. Son muestras muy pequeñas: 5 personas en invierno y 14 en verano (Stothard et al., 2017).
+- **Sociedades sin electricidad.** En tres pueblos preindustriales (hadza, san y tsimane), el despertar fue bastante regular y, salvo en los san en verano, anterior al amanecer. El sueño empezó unas 3,3 h después del ocaso, y en invierno duró cerca de 1 h más que en verano. Los autores atribuyen el patrón sobre todo a la temperatura, más que a la luz (Yetish et al., 2015).
+- **La luz artificial atenúa la estación.** La duración de la melatonina responde a la longitud de la noche, pero en la vida moderna esa respuesta queda en gran parte suprimida por la luz artificial. La respuesta parece conservada, porque noches largas experimentales la alargan (Wehr, 2001).
+
+**Lectura para el proyecto.** El reloj humano parece anclarse, de forma aproximada, a la medianoche solar, y su noche se estira o se encoge por los dos extremos con la estación. Sigue al amanecer solo en parte y con un límite en verano. Un horario fijo en hora solar respeta ese ancla. Despertarse siempre con el orto exigiría desplazamientos (unas 3 h al año en Madrid) mucho mayores que los que muestra el reloj biológico.
+
 ## Referencias
 
 - Berson, D. M., Dunn, F. A. y Takao, M. (2002). Phototransduction by retinal ganglion cells that set the circadian clock. *Science*, 295(5557), 1070–1073.
@@ -83,5 +92,7 @@ Estos estudios comparan a personas que viven a ambos lados de una frontera de hu
 - Roenneberg, T., Winnebeck, E. C. y Klerman, E. B. (2019b). Daylight saving time and artificial time zones – a battle between biological and social times. *Frontiers in Physiology*, 10, 944. doi:10.3389/fphys.2019.00944
 - Sandhu, A., Seth, M. y Gurm, H. S. (2014). Daylight savings time and myocardial infarction. *Open Heart*, 1(1), e000019.
 - Stothard, E. R. et al. (2017). Circadian entrainment to the natural light-dark cycle across seasons and the weekend. *Current Biology*, 27(4), 508–513.
+- Wehr, T. A. (2001). Photoperiodism in humans and other primates: evidence and implications. *Journal of Biological Rhythms*, 16(4), 348–364. doi:10.1177/074873001129002060
 - Wittmann, M., Dinich, J., Merrow, M. y Roenneberg, T. (2006). Social jetlag: misalignment of biological and social time. *Chronobiology International*, 23(1–2), 497–509. doi:10.1080/07420520500545979
 - Wright, K. P. et al. (2013). Entrainment of the human circadian clock to the natural light-dark cycle. *Current Biology*, 23(16), 1554–1558.
+- Yetish, G. et al. (2015). Natural sleep and its seasonal variations in three pre-industrial societies. *Current Biology*, 25(21), 2862–2868. doi:10.1016/j.cub.2015.09.046

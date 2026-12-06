@@ -18,6 +18,7 @@ Vite 8 + TypeScript 5.9, sin framework. d3 modular (`d3-geo`, `d3-scale`, `d3-sh
 - `src/charts/`: gráfica anual (SVG) e histograma, con tooltip. Si el escenario no es el actual, la gráfica anual superpone en discontinua el orto, el mediodía y el ocaso con la hora legal actual (mismo color por fenómeno; el trazo distingue el escenario).
 - `src/main.ts`: explorador (estado, URL, controles). El punto A es el lugar analizado (`state.place`) y el B es el de comparación (`state.placeB`). El instante del globo es la fecha elegida más la hora UTC actual (`live`) o la fijada (`tod`). `src/report.ts`: rellena las cifras `data-k` de `informe.html` y dibuja sus figuras.
 - `src/fundamentos.ts` y `src/docs/bibtex.ts`: página `fundamentos.html`, que renderiza con `marked` los Markdown de `docs/fundamentos/` (importados con `?raw`) y la bibliografía `docs/referencias.bib`.
+- `public/bocetos/reloj-cronobiologico.svg`: boceto del «reloj de momentos» (esfera de 24 h en hora solar aparente con los momentos solares y la noche biológica), incrustado en el documento 5 de Fundamentos. Lo generó un script fuera del repositorio; los datos son de Madrid.
 - `docs/fundamentos/`: base documental (astronomía, cronobiología, historia y tecnología). `docs/referencias.bib` es la fuente única de referencias.
 - `src/data/cities.json`: generado con `scripts/build-cities.mjs` a partir de GeoNames (`data-raw/` está en `.gitignore`).
 

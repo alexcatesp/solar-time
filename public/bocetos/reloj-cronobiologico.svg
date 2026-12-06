@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 800" width="1320" height="800" lang="es" font-family='system-ui, -apple-system, "Segoe UI", sans-serif' role="img" aria-labelledby="t d">
+<title id="t">Reloj de momentos: Madrid, hora solar aparente</title>
+<desc id="d">Boceto de un reloj cronobiológico de 24 horas solares aparentes, con el mediodía solar arriba y la medianoche abajo. Una esfera grande muestra Madrid el 7 de diciembre de 2026 a las 09:12 hora solar, y dos esferas pequeñas muestran el 21 de diciembre y el 21 de junio.</desc>
+<rect width="1320" height="800" fill="#ffffff"/>
+<text x="40" y="46" font-size="26" font-weight="700" fill="#191919" text-anchor="start" >Reloj de momentos: Madrid, hora solar aparente</text>
+<text x="40" y="74" font-size="14.5" font-weight="400" fill="#666666" text-anchor="start" >El reloj marca dónde está el Sol, no qué hora es: el mediodía y la medianoche siguen fijos y los momentos se estiran con la estación.</text>
+<g id="esfera-principal">
+<circle cx="350" cy="418" r="173" fill="none" stroke="#101b3f" stroke-width="62"/>
+<path d="M146.7 434.89A204 204 0 1 1 553.3 434.89L491.51 429.76A142 142 0 1 0 208.49 429.76Z" fill="#2d3f75" />
+<path d="M146.38 405.55A204 204 0 0 1 553.62 405.55L491.74 409.33A142 142 0 0 0 208.26 409.33Z" fill="#5a73a6" />
+<path d="M150.46 375.59A204 204 0 0 1 549.54 375.59L488.9 388.48A142 142 0 0 0 211.1 388.48Z" fill="#a9b9d6" />
+<path d="M157.7 349.9A204 204 0 0 1 542.3 349.9L483.86 370.6A142 142 0 0 0 216.14 370.6Z" fill="#fdf3d8" />
+<circle cx="350" cy="418" r="142" fill="none" stroke="#c2c2c2" stroke-width="0.8"/>
+<circle cx="350" cy="418" r="204" fill="none" stroke="#c2c2c2" stroke-width="0.8"/>
+<line x1="350" y1="548" x2="350" y2="558" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="315.84" y1="545.5" x2="313.77" y2="553.23" stroke="#c2c2c2" stroke-width="1" />
+<line x1="284" y1="532.32" x2="280" y2="539.24" stroke="#c2c2c2" stroke-width="1" />
+<line x1="256.66" y1="511.34" x2="251.01" y2="516.99" stroke="#c2c2c2" stroke-width="1" />
+<line x1="235.68" y1="484" x2="228.76" y2="488" stroke="#c2c2c2" stroke-width="1" />
+<line x1="222.5" y1="452.16" x2="214.77" y2="454.23" stroke="#c2c2c2" stroke-width="1" />
+<line x1="220" y1="418" x2="210" y2="418" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="222.5" y1="383.84" x2="214.77" y2="381.77" stroke="#c2c2c2" stroke-width="1" />
+<line x1="235.68" y1="352" x2="228.76" y2="348" stroke="#c2c2c2" stroke-width="1" />
+<line x1="256.66" y1="324.66" x2="251.01" y2="319.01" stroke="#c2c2c2" stroke-width="1" />
+<line x1="284" y1="303.68" x2="280" y2="296.76" stroke="#c2c2c2" stroke-width="1" />
+<line x1="315.84" y1="290.5" x2="313.77" y2="282.77" stroke="#c2c2c2" stroke-width="1" />
+<line x1="350" y1="288" x2="350" y2="278" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="384.16" y1="290.5" x2="386.23" y2="282.77" stroke="#c2c2c2" stroke-width="1" />
+<line x1="416" y1="303.68" x2="420" y2="296.76" stroke="#c2c2c2" stroke-width="1" />
+<line x1="443.34" y1="324.66" x2="448.99" y2="319.01" stroke="#c2c2c2" stroke-width="1" />
+<line x1="464.32" y1="352" x2="471.24" y2="348" stroke="#c2c2c2" stroke-width="1" />
+<line x1="477.5" y1="383.84" x2="485.23" y2="381.77" stroke="#c2c2c2" stroke-width="1" />
+<line x1="480" y1="418" x2="490" y2="418" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="477.5" y1="452.16" x2="485.23" y2="454.23" stroke="#c2c2c2" stroke-width="1" />
+<line x1="464.32" y1="484" x2="471.24" y2="488" stroke="#c2c2c2" stroke-width="1" />
+<line x1="443.34" y1="511.34" x2="448.99" y2="516.99" stroke="#c2c2c2" stroke-width="1" />
+<line x1="416" y1="532.32" x2="420" y2="539.24" stroke="#c2c2c2" stroke-width="1" />
+<line x1="384.16" y1="545.5" x2="386.23" y2="553.23" stroke="#c2c2c2" stroke-width="1" />
+<circle cx="350" cy="418" r="123" fill="none" stroke="#e7e7e7" stroke-width="10"/>
+<path d="M472.73 381.65A128 128 0 1 1 227.27 381.65L236.86 384.49A118 118 0 1 0 463.14 384.49Z" fill="#4b556b" />
+<line x1="146.7" y1="434.89" x2="137.73" y2="435.64" stroke="#555555" stroke-width="1.4" />
+<line x1="150.46" y1="375.59" x2="141.65" y2="373.71" stroke="#555555" stroke-width="1.4" />
+<line x1="216.14" y1="370.6" x2="148.27" y2="346.57" stroke="#ffffff" stroke-width="5.5" />
+<line x1="216.14" y1="370.6" x2="148.27" y2="346.57" stroke="#f47230" stroke-width="2.6" />
+<circle cx="148.27" cy="346.57" r="3.6" fill="#f47230"/>
+<line x1="350" y1="276" x2="350" y2="204" stroke="#ffffff" stroke-width="5.5" />
+<line x1="350" y1="276" x2="350" y2="204" stroke="#257de0" stroke-width="2.6" />
+<circle cx="350" cy="204" r="3.6" fill="#257de0"/>
+<line x1="483.86" y1="370.6" x2="551.73" y2="346.57" stroke="#ffffff" stroke-width="5.5" />
+<line x1="483.86" y1="370.6" x2="551.73" y2="346.57" stroke="#00b894" stroke-width="2.6" />
+<circle cx="551.73" cy="346.57" r="3.6" fill="#00b894"/>
+<line x1="549.54" y1="375.59" x2="558.35" y2="373.71" stroke="#555555" stroke-width="1.4" />
+<line x1="553.3" y1="434.89" x2="562.27" y2="435.64" stroke="#555555" stroke-width="1.4" />
+<line x1="350" y1="622" x2="350" y2="631" stroke="#555555" stroke-width="1.4" />
+<text x="350" y="176" font-size="13" font-weight="700" fill="#191919" text-anchor="middle" >Mediodía solar</text>
+<text x="350" y="190" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle" >12:00 · Sol a 26,9°</text>
+<text x="350" y="658" font-size="13" font-weight="700" fill="#191919" text-anchor="middle" >Medianoche solar</text>
+<text x="350" y="673" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle" >00:00</text>
+<polyline points="148.27,346.57 120,342.56" fill="none" stroke="#f47230" stroke-width="1.4"/>
+<text x="115" y="341.56" font-size="13" font-weight="700" fill="#191919" text-anchor="end" >Orto</text>
+<text x="115" y="355.56" font-size="11.5" font-weight="400" fill="#666666" text-anchor="end" >07:18</text>
+<polyline points="140.68,373.51 120,375.56" fill="none" stroke="#9a9a9a" stroke-width="0.9"/>
+<text x="115" y="374.56" font-size="13" font-weight="600" fill="#191919" text-anchor="end" >Aurora</text>
+<text x="115" y="388.56" font-size="11.5" font-weight="400" fill="#666666" text-anchor="end" >06:48</text>
+<polyline points="136.73,435.72 120,436.71" fill="none" stroke="#9a9a9a" stroke-width="0.9"/>
+<text x="115" y="435.71" font-size="13" font-weight="600" fill="#191919" text-anchor="end" >Alba</text>
+<text x="115" y="449.71" font-size="11.5" font-weight="400" fill="#666666" text-anchor="end" >05:41</text>
+<polyline points="551.73,346.57 580,342.56" fill="none" stroke="#00b894" stroke-width="1.4"/>
+<text x="585" y="341.56" font-size="13" font-weight="700" fill="#191919" text-anchor="start" >Ocaso</text>
+<text x="585" y="355.56" font-size="11.5" font-weight="400" fill="#666666" text-anchor="start" >16:42</text>
+<polyline points="559.32,373.51 580,375.56" fill="none" stroke="#9a9a9a" stroke-width="0.9"/>
+<text x="585" y="374.56" font-size="13" font-weight="600" fill="#191919" text-anchor="start" >Anochecer</text>
+<text x="585" y="388.56" font-size="11.5" font-weight="400" fill="#666666" text-anchor="start" >17:12</text>
+<polyline points="563.27,435.72 580,436.71" fill="none" stroke="#9a9a9a" stroke-width="0.9"/>
+<text x="585" y="435.71" font-size="13" font-weight="600" fill="#191919" text-anchor="start" >Noche cerrada</text>
+<text x="585" y="449.71" font-size="11.5" font-weight="400" fill="#666666" text-anchor="start" >18:19</text>
+</g>
+<line x1="264.35" y1="322.88" x2="218.85" y2="272.34" stroke="#ffffff" stroke-width="5" />
+<line x1="264.35" y1="322.88" x2="218.85" y2="272.34" stroke="#191919" stroke-width="1.8" />
+<line x1="213.5" y1="253.4" x2="213.5" y2="248.4" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="220" y1="255.14" x2="222.5" y2="250.81" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="224.76" y1="259.9" x2="229.09" y2="257.4" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="226.5" y1="266.4" x2="231.5" y2="266.4" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="224.76" y1="272.9" x2="229.09" y2="275.4" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="220" y1="277.66" x2="222.5" y2="281.99" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="213.5" y1="279.4" x2="213.5" y2="284.4" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="207" y1="277.66" x2="204.5" y2="281.99" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="202.24" y1="272.9" x2="197.91" y2="275.4" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="200.5" y1="266.4" x2="195.5" y2="266.4" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="202.24" y1="259.9" x2="197.91" y2="257.4" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="207" y1="255.14" x2="204.5" y2="250.81" stroke="#e08a00" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="213.5" cy="266.4" r="10" fill="#ffc933" stroke="#b87400" stroke-width="1.6"/>
+<text x="189.41" y="237.65" font-size="12.5" font-weight="700" fill="#191919" text-anchor="end" >Sol · 09:12</text>
+<text x="189.41" y="251.65" font-size="11" font-weight="400" fill="#666666" text-anchor="end" >hora solar aparente</text>
+<text x="350" y="365" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle" >7 de diciembre de 2026</text>
+<text x="350" y="404" font-size="32" font-weight="700" fill="#191919" text-anchor="middle" >Mañana</text>
+<text x="350" y="430" font-size="14.5" font-weight="400" fill="#191919" text-anchor="middle" >1 h 54 min tras el orto</text>
+<text x="350" y="451" font-size="14.5" font-weight="400" fill="#191919" text-anchor="middle" >quedan 7 h 30 min de luz</text>
+<text x="350" y="474" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle" >09:12 hora solar</text>
+<defs><path id="arco-bio" d="M246.63 455.62A110 110 0 0 0 453.37 455.62" fill="none"/></defs>
+<text font-size="11" fill="#666666" text-anchor="middle"><textPath href="#arco-bio" startOffset="50%">noche biológica (aprox.) · 14,2 h</textPath></text>
+<g id="esfera-21-dic">
+<circle cx="955" cy="238" r="89" fill="none" stroke="#101b3f" stroke-width="38"/>
+<path d="M847.3 246A108 108 0 1 1 1062.7 246L1024.81 243.19A70 70 0 1 0 885.19 243.19Z" fill="#2d3f75" />
+<path d="M847.26 230.47A108 108 0 0 1 1062.74 230.47L1024.83 233.12A70 70 0 0 0 885.17 233.12Z" fill="#5a73a6" />
+<path d="M849.66 214.16A108 108 0 0 1 1060.34 214.16L1023.27 222.55A70 70 0 0 0 886.73 222.55Z" fill="#a9b9d6" />
+<path d="M853.84 200.18A108 108 0 0 1 1056.16 200.18L1020.57 213.49A70 70 0 0 0 889.43 213.49Z" fill="#fdf3d8" />
+<circle cx="955" cy="238" r="70" fill="none" stroke="#c2c2c2" stroke-width="0.8"/>
+<circle cx="955" cy="238" r="108" fill="none" stroke="#c2c2c2" stroke-width="0.8"/>
+<line x1="955" y1="299" x2="955" y2="306" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="938.69" y1="298.85" x2="937.4" y2="303.68" stroke="#c2c2c2" stroke-width="1" />
+<line x1="923.5" y1="292.56" x2="921" y2="296.89" stroke="#c2c2c2" stroke-width="1" />
+<line x1="910.45" y1="282.55" x2="906.92" y2="286.08" stroke="#c2c2c2" stroke-width="1" />
+<line x1="900.44" y1="269.5" x2="896.11" y2="272" stroke="#c2c2c2" stroke-width="1" />
+<line x1="894.15" y1="254.31" x2="889.32" y2="255.6" stroke="#c2c2c2" stroke-width="1" />
+<line x1="894" y1="238" x2="887" y2="238" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="894.15" y1="221.69" x2="889.32" y2="220.4" stroke="#c2c2c2" stroke-width="1" />
+<line x1="900.44" y1="206.5" x2="896.11" y2="204" stroke="#c2c2c2" stroke-width="1" />
+<line x1="910.45" y1="193.45" x2="906.92" y2="189.92" stroke="#c2c2c2" stroke-width="1" />
+<line x1="923.5" y1="183.44" x2="921" y2="179.11" stroke="#c2c2c2" stroke-width="1" />
+<line x1="938.69" y1="177.15" x2="937.4" y2="172.32" stroke="#c2c2c2" stroke-width="1" />
+<line x1="955" y1="177" x2="955" y2="170" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="971.31" y1="177.15" x2="972.6" y2="172.32" stroke="#c2c2c2" stroke-width="1" />
+<line x1="986.5" y1="183.44" x2="989" y2="179.11" stroke="#c2c2c2" stroke-width="1" />
+<line x1="999.55" y1="193.45" x2="1003.08" y2="189.92" stroke="#c2c2c2" stroke-width="1" />
+<line x1="1009.56" y1="206.5" x2="1013.89" y2="204" stroke="#c2c2c2" stroke-width="1" />
+<line x1="1015.85" y1="221.69" x2="1020.68" y2="220.4" stroke="#c2c2c2" stroke-width="1" />
+<line x1="1016" y1="238" x2="1023" y2="238" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="1015.85" y1="254.31" x2="1020.68" y2="255.6" stroke="#c2c2c2" stroke-width="1" />
+<line x1="1009.56" y1="269.5" x2="1013.89" y2="272" stroke="#c2c2c2" stroke-width="1" />
+<line x1="999.55" y1="282.55" x2="1003.08" y2="286.08" stroke="#c2c2c2" stroke-width="1" />
+<line x1="986.5" y1="292.56" x2="989" y2="296.89" stroke="#c2c2c2" stroke-width="1" />
+<line x1="971.31" y1="298.85" x2="972.6" y2="303.68" stroke="#c2c2c2" stroke-width="1" />
+<circle cx="955" cy="238" r="55" fill="none" stroke="#e7e7e7" stroke-width="8"/>
+<path d="M1011.11 219.77A59 59 0 1 1 898.89 219.77L906.5 222.24A51 51 0 1 0 1003.5 222.24Z" fill="#4b556b" />
+<line x1="847.3" y1="246" x2="841.31" y2="246.45" stroke="#555555" stroke-width="1.1" />
+<line x1="849.66" y1="214.16" x2="843.81" y2="212.84" stroke="#555555" stroke-width="1.1" />
+<line x1="889.43" y1="213.49" x2="847.28" y2="197.73" stroke="#ffffff" stroke-width="5.5" />
+<line x1="889.43" y1="213.49" x2="847.28" y2="197.73" stroke="#f47230" stroke-width="2.6" />
+<circle cx="847.28" cy="197.73" r="3" fill="#f47230"/>
+<line x1="955" y1="168" x2="955" y2="123" stroke="#ffffff" stroke-width="5.5" />
+<line x1="955" y1="168" x2="955" y2="123" stroke="#257de0" stroke-width="2.6" />
+<circle cx="955" cy="123" r="3" fill="#257de0"/>
+<line x1="1020.57" y1="213.49" x2="1062.72" y2="197.73" stroke="#ffffff" stroke-width="5.5" />
+<line x1="1020.57" y1="213.49" x2="1062.72" y2="197.73" stroke="#00b894" stroke-width="2.6" />
+<circle cx="1062.72" cy="197.73" r="3" fill="#00b894"/>
+<line x1="1060.34" y1="214.16" x2="1066.19" y2="212.84" stroke="#555555" stroke-width="1.1" />
+<line x1="1062.7" y1="246" x2="1068.69" y2="246.45" stroke="#555555" stroke-width="1.1" />
+<line x1="955" y1="346" x2="955" y2="352" stroke="#555555" stroke-width="1.1" />
+<text x="955" y="112" font-size="12" font-weight="700" fill="#191919" text-anchor="middle" >Mediodía</text>
+<text x="955" y="372" font-size="12" font-weight="700" fill="#191919" text-anchor="middle" >Medianoche</text>
+<text x="839.79" y="193.92" font-size="12" font-weight="700" fill="#191919" text-anchor="end" >Orto</text>
+<text x="839.79" y="207.42" font-size="11" font-weight="400" fill="#666666" text-anchor="end" >07:22</text>
+<text x="1070.21" y="193.92" font-size="12" font-weight="700" fill="#191919" text-anchor="start" >Ocaso</text>
+<text x="1070.21" y="207.42" font-size="11" font-weight="400" fill="#666666" text-anchor="start" >16:38</text>
+</g>
+<g id="esfera-21-jun">
+<circle cx="955" cy="548" r="89" fill="none" stroke="#101b3f" stroke-width="38"/>
+<path d="M891.9 635.65A108 108 0 1 1 1018.1 635.65L995.9 604.81A70 70 0 1 0 914.1 604.81Z" fill="#2d3f75" />
+<path d="M874.43 619.92A108 108 0 1 1 1035.57 619.92L1007.22 594.61A70 70 0 1 0 902.78 594.61Z" fill="#5a73a6" />
+<path d="M862.67 604.03A108 108 0 1 1 1047.33 604.03L1014.84 584.31A70 70 0 1 0 895.16 584.31Z" fill="#a9b9d6" />
+<path d="M855.59 590.2A108 108 0 1 1 1054.41 590.2L1019.44 575.35A70 70 0 1 0 890.56 575.35Z" fill="#fdf3d8" />
+<circle cx="955" cy="548" r="70" fill="none" stroke="#c2c2c2" stroke-width="0.8"/>
+<circle cx="955" cy="548" r="108" fill="none" stroke="#c2c2c2" stroke-width="0.8"/>
+<line x1="955" y1="609" x2="955" y2="616" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="938.69" y1="608.85" x2="937.4" y2="613.68" stroke="#c2c2c2" stroke-width="1" />
+<line x1="923.5" y1="602.56" x2="921" y2="606.89" stroke="#c2c2c2" stroke-width="1" />
+<line x1="910.45" y1="592.55" x2="906.92" y2="596.08" stroke="#c2c2c2" stroke-width="1" />
+<line x1="900.44" y1="579.5" x2="896.11" y2="582" stroke="#c2c2c2" stroke-width="1" />
+<line x1="894.15" y1="564.31" x2="889.32" y2="565.6" stroke="#c2c2c2" stroke-width="1" />
+<line x1="894" y1="548" x2="887" y2="548" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="894.15" y1="531.69" x2="889.32" y2="530.4" stroke="#c2c2c2" stroke-width="1" />
+<line x1="900.44" y1="516.5" x2="896.11" y2="514" stroke="#c2c2c2" stroke-width="1" />
+<line x1="910.45" y1="503.45" x2="906.92" y2="499.92" stroke="#c2c2c2" stroke-width="1" />
+<line x1="923.5" y1="493.44" x2="921" y2="489.11" stroke="#c2c2c2" stroke-width="1" />
+<line x1="938.69" y1="487.15" x2="937.4" y2="482.32" stroke="#c2c2c2" stroke-width="1" />
+<line x1="955" y1="487" x2="955" y2="480" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="971.31" y1="487.15" x2="972.6" y2="482.32" stroke="#c2c2c2" stroke-width="1" />
+<line x1="986.5" y1="493.44" x2="989" y2="489.11" stroke="#c2c2c2" stroke-width="1" />
+<line x1="999.55" y1="503.45" x2="1003.08" y2="499.92" stroke="#c2c2c2" stroke-width="1" />
+<line x1="1009.56" y1="516.5" x2="1013.89" y2="514" stroke="#c2c2c2" stroke-width="1" />
+<line x1="1015.85" y1="531.69" x2="1020.68" y2="530.4" stroke="#c2c2c2" stroke-width="1" />
+<line x1="1016" y1="548" x2="1023" y2="548" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="1015.85" y1="564.31" x2="1020.68" y2="565.6" stroke="#c2c2c2" stroke-width="1" />
+<line x1="1009.56" y1="579.5" x2="1013.89" y2="582" stroke="#c2c2c2" stroke-width="1" />
+<line x1="999.55" y1="592.55" x2="1003.08" y2="596.08" stroke="#c2c2c2" stroke-width="1" />
+<line x1="986.5" y1="602.56" x2="989" y2="606.89" stroke="#c2c2c2" stroke-width="1" />
+<line x1="971.31" y1="608.85" x2="972.6" y2="613.68" stroke="#c2c2c2" stroke-width="1" />
+<circle cx="955" cy="548" r="55" fill="none" stroke="#e7e7e7" stroke-width="8"/>
+<path d="M1011.99 563.27A59 59 0 0 1 898.01 563.27L905.74 561.2A51 51 0 0 0 1004.26 561.2Z" fill="#4b556b" />
+<line x1="891.9" y1="635.65" x2="888.4" y2="640.52" stroke="#555555" stroke-width="1.1" />
+<line x1="862.67" y1="604.03" x2="857.54" y2="607.14" stroke="#555555" stroke-width="1.1" />
+<line x1="890.56" y1="575.35" x2="849.14" y2="592.93" stroke="#ffffff" stroke-width="5.5" />
+<line x1="890.56" y1="575.35" x2="849.14" y2="592.93" stroke="#f47230" stroke-width="2.6" />
+<circle cx="849.14" cy="592.93" r="3" fill="#f47230"/>
+<line x1="955" y1="478" x2="955" y2="433" stroke="#ffffff" stroke-width="5.5" />
+<line x1="955" y1="478" x2="955" y2="433" stroke="#257de0" stroke-width="2.6" />
+<circle cx="955" cy="433" r="3" fill="#257de0"/>
+<line x1="1019.44" y1="575.35" x2="1060.86" y2="592.93" stroke="#ffffff" stroke-width="5.5" />
+<line x1="1019.44" y1="575.35" x2="1060.86" y2="592.93" stroke="#00b894" stroke-width="2.6" />
+<circle cx="1060.86" cy="592.93" r="3" fill="#00b894"/>
+<line x1="1047.33" y1="604.03" x2="1052.46" y2="607.14" stroke="#555555" stroke-width="1.1" />
+<line x1="1018.1" y1="635.65" x2="1021.6" y2="640.52" stroke="#555555" stroke-width="1.1" />
+<line x1="955" y1="656" x2="955" y2="662" stroke="#555555" stroke-width="1.1" />
+<text x="955" y="422" font-size="12" font-weight="700" fill="#191919" text-anchor="middle" >Mediodía</text>
+<text x="955" y="682" font-size="12" font-weight="700" fill="#191919" text-anchor="middle" >Medianoche</text>
+<text x="841.78" y="595.06" font-size="12" font-weight="700" fill="#191919" text-anchor="end" >Orto</text>
+<text x="841.78" y="608.56" font-size="11" font-weight="400" fill="#666666" text-anchor="end" >04:28</text>
+<text x="1068.22" y="595.06" font-size="12" font-weight="700" fill="#191919" text-anchor="start" >Ocaso</text>
+<text x="1068.22" y="608.56" font-size="11" font-weight="400" fill="#666666" text-anchor="start" >19:32</text>
+</g>
+<text x="955" y="235" font-size="18" font-weight="700" fill="#191919" text-anchor="middle" >21 dic</text>
+<text x="955" y="253" font-size="11" font-weight="400" fill="#666666" text-anchor="middle" >día 9 h 16 min</text>
+<text x="1182" y="226" font-size="12" font-weight="400" fill="#666666" text-anchor="start" >Sol sobre el horizonte</text>
+<text x="1182" y="246" font-size="17" font-weight="700" fill="#191919" text-anchor="start" >9 h 16 min</text>
+<text x="1182" y="268" font-size="12" font-weight="400" fill="#666666" text-anchor="start" >Altura al mediodía</text>
+<text x="1182" y="286" font-size="17" font-weight="700" fill="#191919" text-anchor="start" >26,1°</text>
+<text x="955" y="545" font-size="18" font-weight="700" fill="#191919" text-anchor="middle" >21 jun</text>
+<text x="955" y="563" font-size="11" font-weight="400" fill="#666666" text-anchor="middle" >día 15 h 04 min</text>
+<text x="1182" y="536" font-size="12" font-weight="400" fill="#666666" text-anchor="start" >Sol sobre el horizonte</text>
+<text x="1182" y="556" font-size="17" font-weight="700" fill="#191919" text-anchor="start" >15 h 04 min</text>
+<text x="1182" y="578" font-size="12" font-weight="400" fill="#666666" text-anchor="start" >Altura al mediodía</text>
+<text x="1182" y="596" font-size="17" font-weight="700" fill="#191919" text-anchor="start" >73,0°</text>
+<line x1="1170" y1="358" x2="1170" y2="428" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="1182" y="372" font-size="12" font-weight="400" fill="#666666" text-anchor="start" >Mediodía y medianoche</text>
+<text x="1182" y="389" font-size="12" font-weight="400" fill="#666666" text-anchor="start" >no se mueven; el orto</text>
+<text x="1182" y="406" font-size="12" font-weight="400" fill="#666666" text-anchor="start" >se adelanta casi 3 h</text>
+<text x="1182" y="423" font-size="12" font-weight="400" fill="#666666" text-anchor="start" >de diciembre a junio.</text>
+<text x="40" y="713" font-size="11.5" font-weight="700" fill="#191919" text-anchor="start" >Anillo del cielo</text>
+<rect x="138" y="704" width="16" height="11" fill="#101b3f" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="160" y="713.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Noche cerrada (&lt; −18°)</text>
+<rect x="306.5" y="704" width="16" height="11" fill="#2d3f75" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="328.5" y="713.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Crepúsculo astronómico (−18° a −12°)</text>
+<rect x="555.5" y="704" width="16" height="11" fill="#5a73a6" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="577.5" y="713.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Crepúsculo náutico (−12° a −6°)</text>
+<rect x="775.75" y="704" width="16" height="11" fill="#a9b9d6" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="797.75" y="713.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Crepúsculo civil (−6° a −0,833°)</text>
+<rect x="1001.75" y="704" width="16" height="11" fill="#fdf3d8" stroke="#c2c2c2" stroke-width="0.8"/>
+<text x="1023.75" y="713.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Día (&gt; −0,833°)</text>
+<text x="40" y="737" font-size="11.5" font-weight="700" fill="#191919" text-anchor="start" >Marcas</text>
+<line x1="138" y1="733.5" x2="154" y2="733.5" stroke="#f47230" stroke-width="3"/>
+<text x="160" y="737.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Orto</text>
+<line x1="203" y1="733.5" x2="219" y2="733.5" stroke="#257de0" stroke-width="3"/>
+<text x="225" y="737.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Mediodía (culminación)</text>
+<line x1="371.5" y1="733.5" x2="387.5" y2="733.5" stroke="#00b894" stroke-width="3"/>
+<text x="393.5" y="737.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Ocaso</text>
+<rect x="442.25" y="729" width="16" height="9" rx="2" fill="#4b556b"/>
+<text x="464.25" y="737.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Noche biológica con luz natural (aprox.)</text>
+<line x1="714.25" y1="731" x2="714.25" y2="737" stroke="#8a8a8a" stroke-width="1.6" />
+<line x1="718.75" y1="731" x2="718.75" y2="737" stroke="#c2c2c2" stroke-width="1" />
+<line x1="723.25" y1="731" x2="723.25" y2="737" stroke="#c2c2c2" stroke-width="1" />
+<line x1="727.75" y1="731" x2="727.75" y2="737" stroke="#c2c2c2" stroke-width="1" />
+<text x="738.25" y="737.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Horas solares (24)</text>
+<circle cx="868.75" cy="733.5" r="5.5" fill="#ffc933" stroke="#b87400" stroke-width="1.2"/>
+<text x="883.75" y="737.5" font-size="11.5" font-weight="400" fill="#191919" text-anchor="start" >Sol en el instante indicado</text>
+<line x1="40" y1="754" x2="1280" y2="754" stroke="#e7e7e7" stroke-width="1"/>
+<text x="40" y="772" font-size="11" font-weight="400" fill="#666666" text-anchor="start" >Altura del Sol: algoritmo NOAA/Meeus. Noche biológica con luz natural: Stothard et al. (2017), aprox. (estudio pequeño; valor orientativo, no un marcador fisiológico individual).</text>
+<text x="40" y="788" font-size="11" font-weight="400" fill="#666666" text-anchor="start" >Inspiración: horas temporales y canónicas (laudes, prima, tercia, sexta, nona, vísperas, completas), el wadokei japonés y los tiempos de oración islámicos, todos definidos por la posición del Sol. Boceto con datos de Madrid (40,42° N, 3,70° O).</text>
+</svg>

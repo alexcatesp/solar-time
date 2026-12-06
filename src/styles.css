@@ -327,3 +327,5 @@ dl.rows .sub { font-size: 0.78rem; font-weight: 500; color: var(--text-secondary
   .theme-btn { margin-left: auto; }
   .seg.zoom { margin-left: 0; }
 }
+
+.docs img { display: block; max-width: 100%; height: auto; margin: 16px 0; border: 1px solid var(--grid); border-radius: 8px; background: #fff; }
