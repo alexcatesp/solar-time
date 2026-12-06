@@ -153,6 +153,44 @@ function corunaFigure() {
   });
 }
 
+// ---------- §8: hora solar aparente con la actividad adelantada ----------
+
+const shifted = (m: number) => ({ wake: DEFAULT_SCHEDULE.wake - m, sleep: DEFAULT_SCHEDULE.sleep - m, evening: DEFAULT_SCHEDULE.evening - m });
+
+/** Tabla de Madrid: hora legal actual frente a hora solar aparente con distintos adelantos del horario social. */
+function shiftTable() {
+  const madrid = { lat: 40.4168, lon: -3.7038, tz: 'Europe/Madrid' };
+  const legal = annualSeries(madrid, SCENARIO_BY_ID.actual, YEAR);
+  const app = annualSeries(madrid, SCENARIO_BY_ID.apparent, YEAR);
+  // Adelanto medio actual del reloj legal sobre el Sol en Madrid, redondeado a 5 min.
+  const lead = legal.reduce((a, r, i) => a + (r.offset - app[i].offset), 0) / legal.length;
+  const leadR = Math.round(lead / 5) * 5;
+  const span = (m: number) => `${clock(DEFAULT_SCHEDULE.wake - m)}–${clock(DEFAULT_SCHEDULE.sleep - m)}`;
+  const cases = [
+    { name: 'Hora legal actual', sched: span(0), m: summarize(legal, DEFAULT_SCHEDULE) },
+    { name: 'Solar aparente, mismo horario', sched: span(0), m: summarize(app, DEFAULT_SCHEDULE) },
+    { name: 'Solar aparente, actividad adelantada 1 h', sched: span(60), m: summarize(app, shifted(60)) },
+    { name: 'Solar aparente, actividad adelantada 1 h 30 min', sched: span(90), m: summarize(app, shifted(90)) },
+    { name: `Solar aparente, adelantada ${duration(leadR)} (adelanto medio actual)`, sched: span(leadR), m: summarize(app, shifted(leadR)) },
+  ];
+  const rows = cases.map(
+    (c) => `<tr><td>${c.name}</td><td>${c.sched}</td><td>${fmtInt(c.m.darkWakingHours)}</td><td>${fmtInt(c.m.lightSleepingHours)}</td><td>${fmtInt(c.m.eveningLightHours)}</td><td>${fmtInt(c.m.lateSunriseDays)}</td><td>${c.m.clockChanges}</td></tr>`,
+  );
+  document.getElementById('tab-shift')!.innerHTML = `<table class="data"><thead><tr><th>Escenario</th><th>Vigilia (hora del reloj)</th><th>Oscuridad en vigilia (h/año)</th><th>Luz durante el sueño (h/año)</th><th>Luz de tarde (h/año)</th><th>Días con orto tras levantarse</th><th>Cambios de hora</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  const [act, app0, app60, , appLead] = cases.map((c) => c.m);
+  setK('mad-lead', duration(lead));
+  setK('mad-dark-actual', fmtInt(act.darkWakingHours));
+  setK('mad-dark-app0', fmtInt(app0.darkWakingHours));
+  setK('mad-dark-app60', fmtInt(app60.darkWakingHours));
+  setK('mad-eve-actual', fmtInt(act.eveningLightHours));
+  setK('mad-eve-app0', fmtInt(app0.eveningLightHours));
+  setK('mad-eve-app60', fmtInt(app60.eveningLightHours));
+  setK('mad-late-actual', fmtInt(act.lateSunriseDays));
+  setK('mad-late-app60', fmtInt(app60.lateSunriseDays));
+  setK('mad-dark-applead', fmtInt(appLead.darkWakingHours));
+  setK('mad-late-applead', fmtInt(appLead.lateSunriseDays));
+}
+
 // ---------- §7: modelo mundial ----------
 
 async function world() {
@@ -196,12 +234,22 @@ async function world() {
     return `<tr><td>${s.name}</td><td>${duration(r.meanAbsShift)}</td><td>${fmtInt(r.lateSunriseDays)}</td><td>${fmtInt(r.darkWakingHours)}</td><td>${fmtInt(r.lightSleepingHours)}</td><td>${fmtInt(r.eveningLightHours)}</td><td>${fmtPct(r.shareWithChanges)}</td></tr>`;
   });
   document.getElementById('tab-world')!.innerHTML = `<table class="data"><thead><tr><th>Escenario</th><th>Desfase medio |reloj − Sol|</th><th>Días con orto tras levantarse</th><th>Oscuridad en vigilia (h)</th><th>Luz durante el sueño (h)</th><th>Luz de tarde (h)</th><th>Población con cambios de hora</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  // §8: el mundo con hora solar aparente y la actividad adelantada 1 h.
+  const res60 = await worldScenarioMetrics(cities, YEAR, shifted(60), 7);
+  const app60 = res60.find((r) => r.id === 'apparent')!;
+  setK('w-dark-actual', fmtInt(by.actual.darkWakingHours));
+  setK('w-dark-app60', fmtInt(app60.darkWakingHours));
+  setK('w-sleep-actual', fmtInt(by.actual.lightSleepingHours));
+  setK('w-sleep-app60', fmtInt(app60.lightSleepingHours));
+  setK('w-eve-actual', fmtInt(by.actual.eveningLightHours));
+  setK('w-eve-app60', fmtInt(app60.eveningLightHours));
   return drawHist;
 }
 
 staticFigures();
 eotChart();
 spainTable();
+shiftTable();
 corunaFigure();
 let redrawHist: (() => unknown) | undefined;
 world().then((f) => (redrawHist = f));

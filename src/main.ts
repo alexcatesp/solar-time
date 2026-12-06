@@ -202,6 +202,16 @@ for (const id of ['wake', 'sleep', 'evening'] as const) {
   });
 }
 
+function setSchedule(wake: number, sleep: number, evening: number) {
+  $<HTMLInputElement>('wake').value = clock(wake);
+  $<HTMLInputElement>('sleep').value = clock(sleep);
+  $<HTMLInputElement>('evening').value = clock(evening);
+  for (const id of ['wake', 'sleep', 'evening']) $<HTMLInputElement>(id).setCustomValidity('');
+  setState({ schedule: { wake, sleep, evening } }, { world: true });
+}
+$('sched-early').addEventListener('click', () => setSchedule(360, 1320, 1020));
+$('sched-reset').addEventListener('click', () => setSchedule(420, 1380, 1080));
+
 // ---------- Globo ----------
 
 const globeHost = $('globe');
