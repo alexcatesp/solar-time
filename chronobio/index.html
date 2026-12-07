@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="ChronoBio: reloj de momentos solares con hora legal y hora solar aparente, la Luna y una ventana de sueño orientativa según la cronobiología." />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f5f2" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ChronoBio" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>ChronoBio</title>
+  </head>
+  <body>
+    <header class="cb-top">
+      <h1 class="cb-brand">ChronoBio</h1>
+      <button type="button" class="cb-icon-btn" id="settings-btn" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></svg>
+      </button>
+    </header>
+
+    <main class="cb-main">
+      <section id="locate" class="cb-locate">
+        <svg class="cb-locate-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" /><path d="M24 4v8M24 36v8M4 24h8M36 24h8" /></svg>
+        <h2>ChronoBio necesita tu ubicación</h2>
+        <p>La hora solar, los momentos del día, la Luna y tu ventana de sueño dependen de tu latitud y tu longitud. La posición se usa solo en este dispositivo: no se envía a ningún servidor.</p>
+        <button type="button" class="cb-primary" id="locate-btn">Usar mi ubicación</button>
+        <p class="cb-error" id="locate-error" role="alert"></p>
+      </section>
+
+      <section id="app" class="cb-app" hidden>
+        <div class="cb-dial-wrap">
+          <svg id="dial" class="cb-dial" viewBox="0 0 400 400" role="img" aria-labelledby="dial-desc"></svg>
+          <p id="dial-desc" class="visually-hidden" aria-live="polite"></p>
+        </div>
+
+        <div class="cb-modes" role="radiogroup" aria-label="Cómo mostrar la hora legal">
+          <button type="button" role="radio" data-mode="anillo">Anillo legal</button>
+          <button type="button" role="radio" data-mode="centro">Dos lecturas</button>
+          <button type="button" role="radio" data-mode="agujas">Dos agujas</button>
+        </div>
+
+        <div class="cb-cards">
+          <article class="cb-card" id="card-sun"></article>
+          <article class="cb-card" id="card-sleep"></article>
+          <article class="cb-card" id="card-moon"></article>
+          <article class="cb-card" id="card-place"></article>
+        </div>
+
+        <p class="cb-note">
+          La ventana de sueño es orientativa: no existe una fórmula validada que dé la hora de dormir a partir del Sol y del
+          cronotipo. ChronoBio usa un modelo explícito con fuentes (<a href="../fundamentos.html#02-cronobiologia--2-9-variacion-estacional-sigue-el-reloj-al-amanecer">Fundamentos §2.9</a>).
+          No sustituye el consejo médico.
+        </p>
+      </section>
+    </main>
+
+    <footer class="cb-foot">
+      Parte del proyecto <a href="../index.html">Hora solar</a> · <a href="../informe.html">Informe</a> ·
+      <a href="../fundamentos.html">Fundamentos</a>
+    </footer>
+
+    <dialog id="settings" class="cb-sheet" aria-labelledby="settings-title">
+      <form method="dialog" id="settings-form">
+        <header class="cb-sheet-head">
+          <h2 id="settings-title">Ajustes</h2>
+          <button type="submit" class="cb-icon-btn" aria-label="Cerrar">✕</button>
+        </header>
+
+        <fieldset>
+          <legend>Tema</legend>
+          <div class="cb-seg">
+            <label><input type="radio" name="theme" value="auto" /> Automático</label>
+            <label><input type="radio" name="theme" value="dark" /> Oscuro</label>
+            <label><input type="radio" name="theme" value="light" /> Claro</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sueño</legend>
+          <label class="cb-row">Duración deseada
+            <select name="duration">
+              <option value="420">7 h</option>
+              <option value="450">7 h 30 min</option>
+              <option value="480">8 h</option>
+              <option value="510">8 h 30 min</option>
+              <option value="540">9 h</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tu cronotipo (cuestionario breve, tipo MCTQ)</legend>
+          <p class="cb-help">Horas de tu reloj normal. En días libres, sin despertador. Los días laborables son opcionales y sirven para corregir la deuda de sueño.</p>
+          <div class="cb-grid2">
+            <label>Días libres: me duermo <input type="time" name="freeOnset" /></label>
+            <label>Días libres: me despierto <input type="time" name="freeWake" /></label>
+            <label>Laborables: me duermo <input type="time" name="workOnset" /></label>
+            <label>Laborables: me despierto <input type="time" name="workWake" /></label>
+          </div>
+          <label class="cb-row">Días laborables por semana <input type="number" name="workDays" min="0" max="7" step="1" value="5" /></label>
+          <p class="cb-help" id="chrono-status"></p>
+          <div class="cb-actions">
+            <button type="button" id="chrono-save" class="cb-primary">Guardar cronotipo</button>
+            <button type="button" id="chrono-clear">Borrar</button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Avisos</legend>
+          <label class="cb-check"><input type="checkbox" name="notify" /> Avisarme a la hora de dormir y de despertar</label>
+          <p class="cb-help" id="notify-status">Los avisos se programan en este dispositivo mientras ChronoBio está abierto o en segundo plano. En iPhone hay que añadir antes la app a la pantalla de inicio (iOS 16.4 o posterior).</p>
+          <button type="button" id="notify-test">Probar aviso</button>
+        </fieldset>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/chronobio/main.ts"></script>
+  </body>
+</html>

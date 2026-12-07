@@ -11,6 +11,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         informe: resolve(import.meta.dirname, 'informe.html'),
         fundamentos: resolve(import.meta.dirname, 'fundamentos.html'),
+        chronobio: resolve(import.meta.dirname, 'chronobio/index.html'),
       },
     },
   },
